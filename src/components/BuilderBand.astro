@@ -1,0 +1,28 @@
+---
+import Arrow from './Arrow.astro';
+import { builderFeatures } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+---
+
+<section id="luxury">
+  <div class="wrap">
+    <div class="split">
+      <div class="imgbox reveal">
+        <img src={base + 'images/solar-explore.jpg'} alt="Luxury stone custom home in Utah with an integrated solar shingle roof" />
+      </div>
+      <div class="reveal">
+        <div class="kicker">Luxury Custom Homes</div>
+        <h2>Planned with your builder and architect</h2>
+        <p>A custom home deserves a roof planned with the same care as everything under it. Red Rock works directly with Utah&rsquo;s custom builders, architects, and homeowners from the first drawings to the final walkthrough, so the roof arrives on schedule and finishes the architecture instead of fighting it.</p>
+        <p>Steep slopes, complex valleys, standing seam accents, and designer shingles are everyday work for our crews, and every material is chosen to hold up under Utah snow loads, ice, wind, and high-altitude sun.</p>
+        <ul class="feat-list">
+          {builderFeatures.map((feature) => (
+            <li><span class="tick">&#10003;</span> {feature}</li>
+          ))}
+        </ul>
+        <a class="btn btn-red" href="#estimate">Plan Your Project <span class="arr"><Arrow /></span></a>
+      </div>
+    </div>
+  </div>
+</section>

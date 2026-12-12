@@ -1,0 +1,205 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AnnouncementBar from '../../components/AnnouncementBar.astro';
+import Header from '../../components/Header.astro';
+import Arrow from '../../components/Arrow.astro';
+import Faq from '../../components/Faq.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import Footer from '../../components/Footer.astro';
+import EmergencyBar from '../../components/EmergencyBar.astro';
+import ServiceArea from '../../components/ServiceArea.astro';
+import '../../styles/service-repairs.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+const includedItems: string[] = [
+  'Leak tracing to the real source, not just the stain below',
+  'Flashing repair around chimneys, walls, and vents',
+  'Damaged or missing shingles replaced',
+  'Cracked sealant cut out and renewed',
+  'Storm and snow damage repaired',
+  'Emergency tarping to keep water out until the repair is done',
+  'Photos of what failed and of the finished repair',
+  'The repair priced in writing before any work starts',
+];
+
+const repairSteps: { title: string; body: string }[] = [
+  { title: 'Report the problem', body: 'You call or send the form and tell us what you are seeing: a stain, a drip, or shingles in the yard after a storm.' },
+  { title: 'Find the source', body: 'We get on the roof and trace the problem to what actually failed, photographing it as we go.' },
+  { title: 'Written price', body: 'You get the photos and one written price for the repair before any work starts. Nothing begins until you say go.' },
+  { title: 'Repair & photos', body: 'We do the repair, then send you photos of the finished work, so you can see exactly what was done.' },
+];
+
+const factors: { title: string; body: string }[] = [
+  { title: 'What failed', body: 'A cracked vent boot is a small repair. Failed flashing along a long wall, or damage in several places, is a bigger one. The price follows the failure, not the size of the stain.' },
+  { title: 'Access and pitch', body: 'A steep roof, or one that is hard to get onto safely, takes more time and more care to repair.' },
+  { title: 'The materials needed to match', body: 'The repair has to blend with the roof you have. Common shingles are easy to match. An older or discontinued line can take longer to find.' },
+  { title: 'Hidden damage underneath', body: 'A leak that has run for a while can rot decking or soak insulation under the surface. Anything we find is photographed and priced in writing before extra work starts.' },
+];
+---
+
+<Layout
+  title="Roof Repairs in Utah | Red Rock Roofing"
+  description="Roof repairs for Utah homes across the Wasatch Front and Wasatch Back. We trace leaks to the real source, show you photos of what failed, and price the repair in writing before we start."
+>
+  <AnnouncementBar />
+  <Header />
+  <main>
+    <section class="hero svc-hero">
+      <div class="wrap">
+        <div class="svc-hero-grid">
+          <div class="svc-hero-main">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href={base}>Home</a>
+              <span aria-hidden="true">/</span>
+              <a href={base + '#services'}>Residential</a>
+              <span aria-hidden="true">/</span>
+              <span class="here">Repairs</span>
+            </nav>
+            <h1>Roof repairs for Utah homes</h1>
+            <div class="cta-row">
+              <a class="btn btn-red" href="#estimate">Free Estimate <span class="arr"><Arrow /></span></a>
+            </div>
+          </div>
+          <p class="svc-hero-desc">We trace leaks to their real source, show you photos of what failed, and give you one written price before we fix it.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="svc-hero-photo">
+      <img src={base + 'images/stock-gallery-home.jpg'} alt="Finished custom Utah home with a new roof at dusk" />
+    </div>
+
+    <div class="route-strip">
+      <div class="wrap">
+        <p>If your roof is past repairing, a replacement is the honest fix, and it is scoped and priced differently.</p>
+        <a class="btn btn-clear" href={base + 'residential/roof-replacement/'}>Roof Replacement <span class="arr"><Arrow /></span></a>
+      </div>
+    </div>
+
+    <section class="flush">
+      <div class="wrap">
+        <div class="flush-text reveal">
+          <div class="kicker">Find the Source</div>
+          <h2>We find the real source before we quote the fix</h2>
+          <p>A ceiling stain tells you water is getting in, but it rarely tells you where. Water travels along the deck and can show up rooms away from the cracked boot, failed flashing, or lifted shingle that let it in.</p>
+          <p>We trace the leak to its actual source, photograph what failed, and tell you straight whether a repair will fix it. If it will, we quote the repair. If the roof is past repairing, we tell you that too, and show you why.</p>
+        </div>
+        <div class="flush-photo">
+          <img src={base + 'images/inspection.jpg'} alt="Red Rock Roofing inspector examining shingles with a clipboard during a roof inspection" />
+        </div>
+      </div>
+    </section>
+
+    <section class="incl">
+      <div class="wrap">
+        <div class="incl-grid">
+          <div class="reveal">
+            <h2>What is included in a repair</h2>
+            <p class="incl-lede">The written price we give you covers the whole repair:</p>
+            <ul class="incl-list">
+              {includedItems.map((item) => (
+                <li><span class="tick">&#10003;</span> {item}</li>
+              ))}
+            </ul>
+          </div>
+          <figure class="pull reveal">
+            <img class="g-badge-w" src={base + 'images/badge-google-white.webp'} alt="Google rating 5.0 stars" />
+            <blockquote>&ldquo;We had a stain on the ceiling that another company told us meant a whole new roof. Red Rock traced it to a cracked vent boot, showed us photos of exactly what failed, and fixed it the same week. The stain has not come back.&rdquo;</blockquote>
+            <figcaption>Brian Holt, Provo</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="materials">
+      <div class="wrap">
+        <h2>Most repairs are leaks or storm damage</h2>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/shingle-install.jpg'} alt="Installer hand-placing architectural shingles on a roof slope" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 5 C24 5 11 19.5 11 29 A13 13 0 0 0 37 29 C37 19.5 24 5 24 5 Z" />
+              <path d="M18 30 A6.5 6.5 0 0 0 24.5 36.5" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Leak repairs</h3>
+            <p>We trace the leak to the failed flashing, vent boot, or shingle that let the water in, then repair that, not just the spot where the stain showed up on the ceiling.</p>
+          </div>
+          <a class="mat-explore" href="#estimate">Schedule a Repair</a>
+        </div>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/stock-gallery-inspection.jpg'} alt="Drone view over a completed architectural shingle roof on a custom home" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M26 4 L12 28 H22 L20 44 L36 18 H25 Z" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Storm damage</h3>
+            <p>Wind lifts shingles and snow loads stress every weak point on the roof. We tarp it if water is getting in, document the damage with photos, and repair what the storm actually broke.</p>
+          </div>
+          <a class="mat-explore" href="#estimate">Schedule Storm Repairs</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="proc" id="process">
+      <div class="wrap">
+        <div class="kicker">Our Process</div>
+        <h2>We show you what failed before we fix it</h2>
+        <p class="proc-sub">Here is how a repair runs, from the first call to the photos of the finished work.</p>
+        <div class="proc-steps">
+          {repairSteps.map((step, i) => (
+            <div class="pstep reveal">
+              <div class="pn">{i + 1}</div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          ))}
+        </div>
+        <div class="surprise reveal">
+          <h3>If the repair uncovers hidden damage</h3>
+          <p>Sometimes a leak has been running long enough to rot the decking underneath. If we find that, we photograph it and give you the price to fix it in writing before any extra work starts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <p class="band-line reveal">We find the real source, fix it properly, and show you the photos</p>
+      </div>
+    </section>
+
+    <section class="cost">
+      <div class="wrap">
+        <div class="cost-grid">
+          <div class="reveal">
+            <div class="kicker">Pricing</div>
+            <h2>What the price depends on</h2>
+            <p class="lede">We find the source at the inspection and give you one written price before any work starts. Four things drive that price:</p>
+            <div class="cost-photo">
+              <img src={base + 'images/stock-gallery-shingles.jpg'} alt="Ridge shingles being nailed down during a roof installation" />
+            </div>
+          </div>
+          <div class="factors">
+            {factors.map((factor) => (
+              <div class="factor reveal">
+                <h3>{factor.title}</h3>
+                <p>{factor.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ServiceArea />
+
+    <Faq />
+    <EstimateForm />
+  </main>
+  <Footer />
+  <EmergencyBar />
+</Layout>

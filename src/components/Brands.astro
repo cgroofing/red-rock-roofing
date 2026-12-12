@@ -1,0 +1,27 @@
+---
+import { manufacturerBadges, credentials } from '../data/site';
+---
+
+<section class="mfr" id="manufacturers">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Our Manufacturers &amp; Suppliers</div>
+      <h2>The brands behind every roof we install</h2>
+      <p>Red Rock Roofing works directly with the top manufacturers and suppliers in roofing, which means priority access to premium products and warranty options only certified installers can offer. We never install whatever is cheapest at the yard. We install what we would put over our own homes.</p>
+    </div>
+    <div class="mfr-wall reveal">
+      {manufacturerBadges.map((badge) => (
+        <img src={badge.src} alt={badge.alt} class:list={{ tall: badge.tall }} />
+      ))}
+    </div>
+    <div class="cred-grid">
+      {credentials.map((cred) => (
+        <div class="cred-card reveal">
+          <span class="cred-tag">{cred.tag}</span>
+          <h3>{cred.title}</h3>
+          <p>{cred.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

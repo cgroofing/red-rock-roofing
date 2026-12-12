@@ -1,0 +1,214 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AnnouncementBar from '../../components/AnnouncementBar.astro';
+import Header from '../../components/Header.astro';
+import Arrow from '../../components/Arrow.astro';
+import Faq from '../../components/Faq.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import Footer from '../../components/Footer.astro';
+import EmergencyBar from '../../components/EmergencyBar.astro';
+import ServiceArea from '../../components/ServiceArea.astro';
+import '../../styles/service-commercial-maintenance.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+const includedItems: string[] = [
+  'Scheduled roof inspections on a regular cycle',
+  'A written condition report with photos after every visit',
+  'Seams, flashing, and penetrations checked across the whole roof',
+  'Drains and debris kept clear, so water leaves the roof instead of sitting on it',
+  'Small repairs handled during the visit, before they become leaks',
+  'Priority scheduling when a repair cannot wait',
+  'A running record of your roof\u2019s condition, so you can budget ahead',
+  'The straight call when a roof needs more than maintenance',
+];
+
+const planSteps: { title: string; body: string }[] = [
+  { title: 'Baseline inspection', body: 'We start on the roof: a full inspection of the membrane, seams, flashing, and drains, with photos of everything we find.' },
+  { title: 'Written plan & schedule', body: 'You get the baseline report and a plan built around your roof: what each visit covers, and when we come out.' },
+  { title: 'Regular visits & reports', body: 'We inspect on schedule, clear the drains and debris, handle the small fixes, and send a written report with photos after every visit.' },
+  { title: 'An honest long-term picture', body: 'The record stays current, so you always know what the roof needs next, what can wait, and roughly how much life it has left.' },
+];
+
+const factors: { title: string; body: string }[] = [
+  { title: 'The number and size of your roofs', body: 'One small roof is a short visit. Several buildings, or one large one, take more time on the roof and more reporting. The price follows the portfolio.' },
+  { title: 'Roof age and condition', body: 'A newer roof in good shape mostly needs watching. An older roof with tired seams and sealant needs more work at every visit to stay ahead of it.' },
+  { title: 'What each visit covers', body: 'Inspections and reports on their own cost less than visits that also include preventive repairs. You choose the scope, and it is written into the plan before we start.' },
+  { title: 'The systems involved', body: 'TPO, EPDM, metal, and coatings each age and fail differently, so they are inspected and maintained differently. The price reflects the systems on your buildings.' },
+];
+---
+
+<Layout
+  title="Commercial Roof Maintenance Plans in Utah | Red Rock Roofing"
+  description="Commercial roof maintenance plans for Utah buildings across the Wasatch Front and Wasatch Back. Scheduled inspections, a written condition report with photos after every visit, and small problems fixed while they are still small."
+>
+  <AnnouncementBar />
+  <Header />
+  <main>
+    <section class="hero svc-hero">
+      <div class="wrap">
+        <div class="svc-hero-grid">
+          <div class="svc-hero-main">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href={base}>Home</a>
+              <span aria-hidden="true">/</span>
+              <a href={base + '#commercial'}>Commercial</a>
+              <span aria-hidden="true">/</span>
+              <span class="here">Maintenance Plans</span>
+            </nav>
+            <h1>Commercial roof maintenance plans for Utah buildings</h1>
+            <div class="cta-row">
+              <a class="btn btn-red" href="#estimate">Free Estimate <span class="arr"><Arrow /></span></a>
+            </div>
+          </div>
+          <p class="svc-hero-desc">We inspect your roof on a schedule, document its condition with photos after every visit, and fix small problems while they are still small.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="svc-hero-photo">
+      <img src={base + 'images/commercial-roof-aerial-left.jpg'} alt="Aerial view of a large commercial roof" />
+    </div>
+
+    <div class="route-strip">
+      <div class="wrap">
+        <p>For the roof on your home, inspections and maintenance are a residential service.</p>
+        <a class="btn btn-clear" href={base + 'residential/inspections-maintenance/'}>Residential Inspections &amp; Maintenance <span class="arr"><Arrow /></span></a>
+      </div>
+    </div>
+
+    <section class="flush">
+      <div class="wrap">
+        <div class="flush-text reveal">
+          <div class="kicker">Stay Ahead of Leaks</div>
+          <h2>Leaks should never be how you find out</h2>
+          <p>On most buildings, the first sign of a roof problem is a tenant calling about a leak. By then the water has usually been getting in for a while, soaking the insulation and working toward the ceiling, the stock, or the equipment below.</p>
+          <p>A maintenance plan puts the roof on a schedule instead. We catch the split seams, tired sealant, and clogged drains while they are still small, and fix them before they reach the inside of your building. Roofs that get looked after last longer, and their owners get a record of the roof&rsquo;s condition to budget against.</p>
+        </div>
+        <div class="flush-photo">
+          <img src={base + 'images/commercial-maintenance-work.jpg'} alt="Roofer working on a commercial flat roof during a maintenance visit" />
+        </div>
+      </div>
+    </section>
+
+    <section class="incl">
+      <div class="wrap">
+        <div class="incl-grid">
+          <div class="reveal">
+            <h2>What is included in a maintenance plan</h2>
+            <p class="incl-lede">Every plan is built around scheduled visits and a written record:</p>
+            <ul class="incl-list">
+              {includedItems.map((item) => (
+                <li><span class="tick">&#10003;</span> {item}</li>
+              ))}
+            </ul>
+          </div>
+          <figure class="pull reveal">
+            <img class="g-badge-w" src={base + 'images/badge-google-white.webp'} alt="Google rating 5.0 stars" />
+            <blockquote>&ldquo;We own two office buildings and a small retail center, and I used to think about the roofs only when something leaked. Red Rock inspects each one on schedule and sends a report with photos after every visit. They have caught seam problems and clogged drains we never would have seen, and fixed them before a tenant ever found a leak.&rdquo;</blockquote>
+            <figcaption>Laura Bennett, Park City</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="materials">
+      <div class="wrap">
+        <h2>The plan pairs regular inspections with preventive repairs</h2>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/commercial-curb-repair.jpg'} alt="Roofer repairing membrane at a roof curb" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="13" y="9" width="22" height="33" rx="3" />
+              <path d="M19 9 V6 a2 2 0 0 1 2-2 h6 a2 2 0 0 1 2 2 v3" />
+              <path d="M18.5 27.5 L22.5 31.5 L30 23.5" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Scheduled inspections</h3>
+            <p>We get on the roof on a regular schedule and check the seams, flashing, penetrations, and drains, photographing the condition as we go. You get a written report after every visit.</p>
+          </div>
+          <a class="mat-explore" href="#estimate">Start a Maintenance Plan</a>
+        </div>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/commercial-roof-surface.jpg'} alt="Flat commercial roof surface with membrane rolls staged nearby" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M29.4 12.6 a2 2 0 0 0 0 2.8 l3.2 3.2 a2 2 0 0 0 2.8 0 l7.5-7.5 a12 12 0 1 1-15.9 15.9 L13.2 40.8 a4.2 4.2 0 0 1-6-6 L21 21 a12 12 0 0 1 15.9-15.9 l-7.5 7.5 z" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Preventive repairs</h3>
+            <p>The small things we find, split seams, tired sealant, drains that hold water, get fixed during the visit or scheduled right away, while they are still small and your tenants never see a leak.</p>
+          </div>
+          <a class="mat-explore" href="#estimate">Schedule Preventive Repairs</a>
+        </div>
+        <div class="mat-proof reveal">
+          <div class="mat-proof-badges">
+            <img src={base + 'images/badge-master-elite.png'} alt="GAF Master Elite factory-certified roofing contractor" />
+            <img src={base + 'images/badge-uniflex.png'} alt="Uniflex Premier Elite Contractor Network" />
+            <img src={base + 'images/badge-national-coatings.jpg'} alt="National Coatings approved applicator, roofing systems" />
+          </div>
+          <p>Red Rock holds the credentials behind the systems we install: GAF Master Elite, Uniflex Premier Elite, and National Coatings Approved Applicator. They are why we can offer manufacturer-backed warranty coverage on your building, including GAF&rsquo;s strongest factory-backed coverage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proc" id="process">
+      <div class="wrap">
+        <div class="kicker">Our Process</div>
+        <h2>You always know the condition of your roof</h2>
+        <p class="proc-sub">Here is how a maintenance plan runs, from the first inspection to the ongoing record.</p>
+        <div class="proc-steps">
+          {planSteps.map((step, i) => (
+            <div class="pstep reveal">
+              <div class="pn">{i + 1}</div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          ))}
+        </div>
+        <div class="surprise reveal">
+          <h3>When a roof needs more than maintenance</h3>
+          <p>A plan keeps a sound roof sound. If the baseline inspection shows a roof near the end of its life, we tell you that straight, show you the photos, and price a coating or a replacement in writing before you have to decide anything.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <p class="band-line reveal">A roof that gets looked after lasts longer</p>
+      </div>
+    </section>
+
+    <section class="cost">
+      <div class="wrap">
+        <div class="cost-grid">
+          <div class="reveal">
+            <div class="kicker">Pricing</div>
+            <h2>What the price depends on</h2>
+            <p class="lede">We inspect the roof first and give you one written price for the plan before anything starts. Four things drive that price:</p>
+            <div class="cost-photo">
+              <img src={base + 'images/metal.jpg'} alt="Standing seam metal roofing being installed on a Utah building" />
+            </div>
+          </div>
+          <div class="factors">
+            {factors.map((factor) => (
+              <div class="factor reveal">
+                <h3>{factor.title}</h3>
+                <p>{factor.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ServiceArea />
+
+    <Faq />
+    <EstimateForm />
+  </main>
+  <Footer />
+  <EmergencyBar />
+</Layout>

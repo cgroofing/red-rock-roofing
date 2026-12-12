@@ -1,0 +1,62 @@
+---
+import '../styles/base.css';
+import '../styles/header.css';
+import '../styles/emergency-bar.css';
+import '../styles/mobile-nav.css';
+import '../styles/hero.css';
+import '../styles/paths.css';
+import '../styles/statement.css';
+import '../styles/services.css';
+import '../styles/luxury.css';
+import '../styles/commercial.css';
+import '../styles/solar.css';
+import '../styles/manufacturers.css';
+import '../styles/process.css';
+import '../styles/about.css';
+import '../styles/gallery.css';
+import '../styles/faq.css';
+import '../styles/service-area.css';
+import '../styles/estimate.css';
+import '../styles/footer.css';
+import '../styles/responsive.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Red Rock Roofing | Utah Roofing for Custom Homes & Commercial Properties',
+  description = 'Red Rock Roofing of Lehi, Utah installs premium roofing systems for luxury custom homes and commercial properties across the Wasatch Front and Wasatch Back. GAF Master Elite certified.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={base + 'favicon.svg'} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

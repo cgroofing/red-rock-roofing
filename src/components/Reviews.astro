@@ -1,0 +1,40 @@
+---
+import { reviews } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const first = reviews[0];
+---
+
+<div class="review-card reveal" id="reviewCard">
+  <button class="review-nav prev" id="revPrev" aria-label="Previous review">&#8249;</button>
+  <img class="g-badge" src={base + 'images/badge-google.webp'} alt="Google rating 5.0 stars" />
+  <blockquote id="reviewQuote">&ldquo;{first.quote}&rdquo;</blockquote>
+  <div class="who" id="reviewWho">{first.who}</div>
+  <button class="review-nav next" id="revNext" aria-label="Next review">&#8250;</button>
+</div>
+
+<script define:vars={{ reviews }}>
+  const quoteEl = document.getElementById('reviewQuote');
+  const whoEl = document.getElementById('reviewWho');
+  const card = document.getElementById('reviewCard');
+  let index = 0;
+
+  function showReview(n) {
+    index = (n + reviews.length) % reviews.length;
+    if (!quoteEl || !whoEl) return;
+    quoteEl.style.opacity = '0';
+    whoEl.style.opacity = '0';
+    setTimeout(() => {
+      quoteEl.innerHTML = '\u201C' + reviews[index].quote + '\u201D';
+      whoEl.textContent = reviews[index].who;
+      quoteEl.style.opacity = '1';
+      whoEl.style.opacity = '1';
+    }, 180);
+  }
+
+  document.getElementById('revPrev')?.addEventListener('click', () => showReview(index - 1));
+  document.getElementById('revNext')?.addEventListener('click', () => showReview(index + 1));
+
+  const timer = setInterval(() => showReview(index + 1), 7000);
+  card?.addEventListener('mouseenter', () => clearInterval(timer));
+</script>

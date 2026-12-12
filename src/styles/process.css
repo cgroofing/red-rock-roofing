@@ -1,0 +1,43 @@
+.process {
+  background: var(--wash);
+}
+
+.process h2 {
+  font-size: 34px;
+  text-align: center;
+}
+
+.process .sub {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 22px;
+  margin-top: 48px;
+}
+
+.step {
+  background: #fff;
+  border-radius: 18px;
+  padding: 30px 26px;
+}
+
+.step .n {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 30px;
+  color: var(--red);
+}
+
+.step h3 {
+  font-size: 18.5px;
+  margin: 10px 0 8px;
+}
+
+.step p {
+  font-size: 14.5px;
+}

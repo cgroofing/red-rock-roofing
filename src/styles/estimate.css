@@ -1,0 +1,142 @@
+.estimate {
+  padding-bottom: 80px;
+}
+
+.estimate .split {
+  gap: 56px;
+}
+
+.estimate h2 {
+  font-size: 36px;
+  margin-bottom: 14px;
+}
+
+.next-steps {
+  list-style: none;
+  margin-top: 24px;
+  counter-reset: ns;
+}
+
+.next-steps li {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 16px;
+  font-size: 15.5px;
+}
+
+.next-steps .nn {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.form-card {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 0 14px 38px rgba(16,20,24,.07);
+}
+
+.form-card h3 {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+.form-card .fp {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+.frow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.field input,.field select,.field textarea {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink);
+  background: #fff;
+  appearance: none;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.field input:focus,.field select:focus,.field textarea:focus {
+  outline: 2px solid rgba(230,62,33,.45);
+  border-color: var(--red);
+}
+
+.field .err {
+  display: none;
+  color: var(--red-dark);
+  font-size: 12.5px;
+  margin-top: 5px;
+}
+
+.field.invalid input,.field.invalid select {
+  border-color: var(--red-dark);
+}
+
+.field.invalid .err {
+  display: block;
+}
+
+.form-card .btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.form-fine {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+  text-align: center;
+}
+
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 28px 6px;
+}
+
+.form-success .big {
+  font-family: var(--font-head);
+  font-size: 22px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}

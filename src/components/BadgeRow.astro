@@ -1,0 +1,10 @@
+---
+import { partnerBadges } from '../data/site';
+---
+
+<div class="partner-row reveal">
+  {partnerBadges.map((badge) => (
+    <img src={badge.src} alt={badge.alt} class:list={{ tall: badge.tall }} />
+  ))}
+</div>
+<p class="partner-note">Factory-certified, approved, and preferred by trusted manufacturers.</p>

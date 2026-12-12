@@ -1,0 +1,125 @@
+---
+import Arrow from './Arrow.astro';
+import { navItems, phoneDisplay, phoneHref } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+const phoneIconPath = 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z';
+---
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href={base} aria-label="Red Rock Roofing home"><img src={base + 'images/logo.png'} alt="Red Rock Roofing" /></a>
+    <nav class="mainnav" aria-label="Main">
+      {navItems.map((item) => (
+        <div class="navitem">
+          <a class="navlink" href={item.href}>{item.label}{(item.children || item.groups) && <span class="chev">&#9662;</span>}</a>
+          {item.groups ? (
+            <div class="dropdown mega">
+              {item.groups.map((group) => (
+                <div class="mega-col">
+                  <p class="mega-h">{group.heading}</p>
+                  {group.links.map((link) => (
+                    <a href={link.href}>{link.label}</a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ) : item.children && (
+            <div class="dropdown">
+              {item.children.map((child) => (
+                <a href={child.href}><b>{child.label}</b><span>{child.note}</span></a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+    <div class="head-right">
+      <a class="head-phone" href={phoneHref}>{phoneDisplay}</a>
+      <a class="btn btn-white" href={base + '#estimate'}>Contact <span class="arr"><Arrow /></span></a>
+      <a class="head-call" href={phoneHref} aria-label="Call Red Rock Roofing at (801) 555-5555"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={phoneIconPath} /></svg></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-panel" id="mobilePanel" aria-label="Mobile">
+    {navItems.map((item) => (
+      item.children || item.groups ? (
+        <div class="mp-item">
+          <button class="mp-link mp-toggle" type="button" aria-expanded="false">{item.label} <span class="mp-arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
+          <div class="mp-sub">
+            <div class="mp-sub-clip">
+              <div class="mp-sub-card">
+                {item.groups ? (
+                  item.groups.map((group) => (
+                    <>
+                      <p class="mp-group-h">{group.heading}</p>
+                      {group.links.map((link) => (
+                        <a href={link.href}>{link.label}</a>
+                      ))}
+                    </>
+                  ))
+                ) : (
+                  item.children?.map((child) => (
+                    <a href={child.href}>{child.label}</a>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div class="mp-item"><a class="mp-link" href={item.href}>{item.label}</a></div>
+      )
+    ))}
+    <a class="mp-phone" href={phoneHref}><span class="mp-phone-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={phoneIconPath} /></svg></span>{phoneDisplay}</a>
+    <a class="btn btn-red mp-contact" href={base + '#estimate'}>Contact <span class="arr"><Arrow /></span></a>
+  </nav>
+</header>
+
+<script>
+  const burger = document.getElementById('burger');
+  const panel = document.getElementById('mobilePanel');
+
+  function rrCloseSubs(except: Element | null) {
+    panel?.querySelectorAll('.mp-item.sub-open').forEach((item) => {
+      if (item !== except) {
+        item.classList.remove('sub-open');
+        item.querySelector('.mp-toggle')?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  function rrCloseMenu() {
+    panel?.classList.remove('open');
+    burger?.classList.remove('is-open');
+    burger?.setAttribute('aria-expanded', 'false');
+    burger?.setAttribute('aria-label', 'Open menu');
+    document.body.classList.remove('menu-open');
+    rrCloseSubs(null);
+  }
+
+  burger?.addEventListener('click', () => {
+    const open = panel?.classList.toggle('open') ?? false;
+    burger.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('menu-open', open);
+    if (!open) rrCloseSubs(null);
+  });
+
+  panel?.querySelectorAll('.mp-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.mp-item');
+      if (!item) return;
+      const willOpen = !item.classList.contains('sub-open');
+      rrCloseSubs(item);
+      item.classList.toggle('sub-open', willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  });
+
+  panel?.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', rrCloseMenu);
+  });
+</script>

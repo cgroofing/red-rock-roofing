@@ -1,0 +1,33 @@
+---
+import { phoneDisplay, phoneHref } from '../data/site';
+
+const phoneIconPath = 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z';
+---
+
+<a class="ebar" id="ebar" href={phoneHref} aria-label="Emergency? Call Red Rock Roofing at (801) 555-5555"><span class="ebar-left"><svg class="ebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" /></svg><span class="ebar-label">Emergency?</span></span><span class="ebar-call"><span class="ebar-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={phoneIconPath} /></svg></span>{phoneDisplay}</span></a>
+
+<script>
+  const ebar = document.getElementById('ebar');
+  let pastHero = false;
+  let footSeen = false;
+
+  function ebarSync() {
+    ebar?.classList.toggle('show', pastHero && !footSeen);
+  }
+
+  const heroEl = document.querySelector('.hero');
+  if (heroEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver((en) => {
+      pastHero = !en[0].isIntersecting && en[0].boundingClientRect.top < 0;
+      ebarSync();
+    }, { threshold: 0 }).observe(heroEl);
+  }
+
+  const footEl = document.querySelector('footer');
+  if (footEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver((en) => {
+      footSeen = en[0].isIntersecting;
+      ebarSync();
+    }, { threshold: 0 }).observe(footEl);
+  }
+</script>

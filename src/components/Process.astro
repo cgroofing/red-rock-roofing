@@ -1,0 +1,19 @@
+---
+import { processSteps } from '../data/site';
+---
+
+<section class="process" id="process">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">No pressure, no surprises. Just a clear process from the first look to the final walkthrough.</p>
+    <div class="steps">
+      {processSteps.map((step, i) => (
+        <div class="step reveal">
+          <div class="n">{i + 1}</div>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

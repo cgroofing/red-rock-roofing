@@ -1,0 +1,22 @@
+---
+import Arrow from './Arrow.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+---
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Superior Utah roofing</h1>
+    <p class="sub">For luxury custom homes and commercial properties.</p>
+    <div class="cta-row">
+      <a class="btn btn-red" href="#estimate">Free Estimate <span class="arr"><Arrow /></span></a>
+    </div>
+    <div class="caleb-card">
+      <img src={base + 'images/caleb-headshot.webp'} alt="Caleb Green, owner of Red Rock Roofing" />
+      <div>
+        <div class="cc-name">Hey, there!</div>
+        <a class="btn btn-clear" href="#about">Meet Caleb <span class="arr"><Arrow /></span></a>
+      </div>
+    </div>
+  </div>
+</section>

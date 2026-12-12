@@ -1,0 +1,225 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AnnouncementBar from '../../components/AnnouncementBar.astro';
+import Header from '../../components/Header.astro';
+import Arrow from '../../components/Arrow.astro';
+import Faq from '../../components/Faq.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import Footer from '../../components/Footer.astro';
+import EmergencyBar from '../../components/EmergencyBar.astro';
+import ServiceArea from '../../components/ServiceArea.astro';
+import '../../styles/service-synthetic-shake-slate.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+const installItems: string[] = [
+  'Complete tear-off of the old roof',
+  'Deck inspection before the new roof goes on',
+  'New underlayment over the whole deck',
+  'Ventilation inspected and corrected',
+  'New flashing around chimneys, walls, and vents',
+  'Synthetic panels installed to the manufacturer spec',
+  'Cleanup every day, and a magnetic nail sweep when we finish',
+  'Warranty registration handled for you',
+];
+
+const factors: { title: string; body: string }[] = [
+  { title: 'The size of your roof', body: 'More roof means more material, more tear-off, and more crew time. We measure it ourselves at the inspection.' },
+  { title: 'Pitch and complexity', body: 'Steep roofs, and roofs with a lot of valleys and angles, take more time and more care to tear off and install.' },
+  { title: 'Layers coming off', body: 'Most roofs have one layer to remove. A second layer adds tear-off and disposal time, and we count the layers at the inspection.' },
+  { title: 'The profile you choose', body: 'Shake and slate profiles price differently, and the heavier, more detailed molds cost more than the simpler ones. Color blends with more variation cost more too.' },
+];
+---
+
+<Layout
+  title="Synthetic Shake and Slate Roofing in Utah | Red Rock Roofing"
+  description="Synthetic shake and slate roofing for Utah homes. What it is, how it holds up under Utah snow, wind, and high-altitude sun, and what the price depends on."
+>
+  <AnnouncementBar />
+  <Header />
+  <main>
+    <section class="hero svc-hero">
+      <div class="wrap">
+        <div class="svc-hero-grid">
+          <div class="svc-hero-main">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href={base}>Home</a>
+              <span aria-hidden="true">/</span>
+              <a href={base + '#services'}>Residential</a>
+              <span aria-hidden="true">/</span>
+              <span class="here">Synthetic Shake &amp; Slate</span>
+            </nav>
+            <h1>Synthetic shake and slate roofing for Utah homes</h1>
+            <div class="cta-row">
+              <a class="btn btn-red" href="#estimate">Free Estimate <span class="arr"><Arrow /></span></a>
+            </div>
+          </div>
+          <p class="svc-hero-desc">Synthetic shake and slate give you the look of cedar or stone without the upkeep either one asks for. Here is what they are, how they hold up here, and what drives the price.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="svc-hero-photo">
+      <img src={base + 'images/type-synthetic-hero.jpg'} alt="Large home with a variegated slate roof" />
+    </div>
+
+    <section class="flush">
+      <div class="wrap">
+        <div class="flush-text reveal">
+          <div class="kicker">The Material</div>
+          <h2>What synthetic shake and slate are</h2>
+          <p>Synthetic shakes and slates are molded polymer panels made from molds of the real thing. A synthetic shake copies the grain and thickness of a cedar shake, and a synthetic slate copies the edge and surface of a quarried stone slate.</p>
+          <p>The panels are lighter than real slate, tougher than real cedar, and consistent from one piece to the next, so the roof reads as the natural material from the street.</p>
+        </div>
+        <div class="flush-photo">
+          <img src={base + 'images/type-synthetic-material.jpg'} alt="Slate roof tiles in close-up" />
+        </div>
+      </div>
+    </section>
+
+    <section class="holds">
+      <div class="wrap">
+        <div class="holds-graphic" aria-hidden="true">
+          <svg viewBox="0 0 308 400" fill="none">
+            <defs>
+              <linearGradient id="utah-grad" x1="0" y1="0" x2="308" y2="400" gradientUnits="userSpaceOnUse">
+                <stop class="utah-stop-1" offset="0" stop-color="#cb1e06" />
+                <stop class="utah-stop-2" offset=".55" stop-color="#dd2f07" />
+                <stop class="utah-stop-3" offset=".8" stop-color="#ee540e" />
+                <stop class="utah-stop-4" offset="1" stop-color="#f97a1c" />
+              </linearGradient>
+              <clipPath id="utah-clip">
+                <path d="M0 0 H185 V80 H308 V400 H0 Z" />
+              </clipPath>
+              <filter id="utah-grain" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" stitchTiles="stitch" />
+                <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.4 -1.65" />
+              </filter>
+              <g id="wx-flake-spoke">
+                <path d="M0 -56 V56" />
+                <path d="M-12 -35 L0 -48 L12 -35" />
+                <path d="M-12 35 L0 48 L12 35" />
+              </g>
+              <g id="wx-arrow">
+                <path d="M0 -36 V26" />
+                <path d="M-16 8 L0 26 L16 8" />
+              </g>
+            </defs>
+            <path d="M0 0 H185 V80 H308 V400 H0 Z" fill="url(#utah-grad)" />
+            <g clip-path="url(#utah-clip)">
+              <rect x="0" y="0" width="308" height="400" filter="url(#utah-grain)" opacity="0.5" />
+            </g>
+            <g transform="translate(38.8 135.6) scale(0.48)" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+              <g class="wx-icon-snow" transform="translate(88 158)">
+                <use href="#wx-flake-spoke" />
+                <use href="#wx-flake-spoke" transform="rotate(60)" />
+                <use href="#wx-flake-spoke" transform="rotate(120)" />
+              </g>
+              <g class="wx-icon-sun">
+                <circle cx="240" cy="88" r="36" />
+                <path d="M240 43 V27 M240 133 V149 M195 88 H179 M285 88 H301 M208.2 56.2 L196.9 44.9 M271.8 56.2 L283.1 44.9 M208.2 119.8 L196.9 131.1 M271.8 119.8 L283.1 131.1" />
+              </g>
+              <g class="wx-icon-wind" transform="translate(314 96) scale(6.25)" stroke-width="0.88">
+                <path d="M9.59 4.59A2 2 0 1 1 11 8H2" />
+                <path d="M12.59 19.41A2 2 0 1 0 14 16H2" />
+                <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2" />
+              </g>
+              <g class="wx-icon-sun">
+                <use href="#wx-arrow" transform="translate(240 210)" />
+              </g>
+              <g class="wx-icon-snow">
+                <use href="#wx-arrow" transform="translate(145 259.5) rotate(-30)" />
+              </g>
+              <g class="wx-icon-wind">
+                <use href="#wx-arrow" transform="translate(335 259.5) rotate(30)" />
+              </g>
+              <path d="M28 378 L240 258 L452 378" />
+              <path d="M28 408 L240 288 L452 408" />
+            </g>
+          </svg>
+        </div>
+        <div class="holds-text reveal">
+          <div class="kicker">Utah Weather</div>
+          <h2>How it holds up in Utah</h2>
+          <p>The polymer does not absorb water, so the freeze-thaw cycle that splits real cedar and cracks real slate has nothing to work on. The panels are impact resistant against hail, and the color is made to stay stable under high-altitude sun.</p>
+          <p>A typical synthetic roof lasts about 40 to 50 years. How close a roof gets to the top of that range depends on the product line, on ventilation, and on installation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cost">
+      <div class="wrap">
+        <div class="cost-grid">
+          <div class="reveal">
+            <div class="kicker">Pricing</div>
+            <h2>What the price depends on</h2>
+            <p class="lede">Synthetic shake and slate sit in the middle: more than shingles, less than real slate or standing seam metal. We measure everything at the inspection and give you one written price before any work starts. Four things drive that price:</p>
+            <div class="cost-photo">
+              <img src={base + 'images/type-synthetic-pricing.jpg'} alt="Slate roof with two brick chimneys" />
+            </div>
+          </div>
+          <div class="factors">
+            {factors.map((factor) => (
+              <div class="factor reveal">
+                <h3>{factor.title}</h3>
+                <p>{factor.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fit">
+      <div class="wrap">
+        <div class="fit-text reveal">
+          <div class="kicker">Honest Fit</div>
+          <h2>Right when you want the look without the upkeep</h2>
+          <p>Synthetic suits homeowners who want the cedar or slate look and do not want the maintenance, the fire concern, or the weight that comes with the real materials. It also suits roofs that cannot carry real slate's weight without structural work.</p>
+          <p>The honest comparison is real cedar shake. Nothing man-made matches the color variation of real wood exactly, and if that matters more to you than upkeep, cedar is the roof to look at.</p>
+          <a class="step-link" href={base + 'residential/cedar-shake/'}>Explore Cedar Shake</a>
+        </div>
+        <div class="fit-photo">
+          <img src={base + 'images/type-synthetic-fit.jpg'} alt="Cedar shake gable roof in close-up" />
+        </div>
+      </div>
+    </section>
+
+    <section class="install">
+      <div class="wrap">
+        <div class="install-grid">
+          <div class="reveal">
+            <div class="kicker">Installation</div>
+            <h2>How a synthetic roof goes on</h2>
+            <p>A synthetic roof goes on over a prepared deck, the same starting point as every full replacement we run: the old roof comes off, the deck gets checked, and nothing gets covered up until it has been looked at.</p>
+            <p>From there the molded panels go on in courses, like the shakes and slates they copy. A synthetic installation is a roof replacement, and the full job, from the first inspection to the final walkthrough, runs the same way:</p>
+            <a class="btn btn-clear" href={base + 'residential/roof-replacement/'}>Roof Replacement <span class="arr"><Arrow /></span></a>
+          </div>
+          <div class="reveal">
+            <ul class="install-list">
+              {installItems.map((item) => (
+                <li><span class="tick">&#10003;</span> {item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-sec">
+      <div class="wrap">
+        <div class="mat-proof reveal">
+          <img src={base + 'images/badge-master-elite.png'} alt="GAF Master Elite factory-certified roofing contractor" />
+          <p>Red Rock is a GAF Master Elite contractor, a status fewer than 2% of U.S. roofers earn. It is a shingle credential, and the standard behind it is the one we hold every roof to, synthetic included.</p>
+        </div>
+      </div>
+    </section>
+
+    <ServiceArea />
+
+    <Faq />
+    <EstimateForm />
+  </main>
+  <Footer />
+  <EmergencyBar />
+</Layout>

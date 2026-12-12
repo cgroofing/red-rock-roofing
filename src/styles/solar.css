@@ -1,0 +1,49 @@
+.solar {
+  background: var(--wash);
+}
+
+.solar .sec-head {
+  max-width: 720px;
+}
+
+.solar .sec-head .cta-row {
+  margin-top: 34px;
+}
+
+.solar h2 {
+  font-size: 36px;
+  margin-bottom: 14px;
+}
+
+.solar-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+  margin-top: 44px;
+}
+
+.solar-card {
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(16,20,24,.07);
+}
+
+.solar-card img {
+  width: 100%;
+  aspect-ratio: 4/2.9;
+  object-fit: cover;
+}
+
+.solar-card .sc-body {
+  padding: 24px 26px 28px;
+}
+
+.solar-card h3 {
+  font-size: 19.5px;
+  margin-bottom: 7px;
+}
+
+.solar-card p {
+  font-size: 14.5px;
+}

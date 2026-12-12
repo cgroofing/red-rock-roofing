@@ -1,0 +1,18 @@
+---
+import { galleryImages } from '../data/site';
+---
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="kicker">Recent Work</div>
+    <h2 style="font-size:34px;margin-bottom:34px">On roofs across Utah</h2>
+    <div class="gal-grid">
+      {galleryImages.map((image) => (
+        <figure class="reveal">
+          <img src={image.src} alt={image.alt} />
+          <figcaption>{image.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

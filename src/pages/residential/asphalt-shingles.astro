@@ -1,0 +1,226 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AnnouncementBar from '../../components/AnnouncementBar.astro';
+import Header from '../../components/Header.astro';
+import Arrow from '../../components/Arrow.astro';
+import Faq from '../../components/Faq.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import Footer from '../../components/Footer.astro';
+import EmergencyBar from '../../components/EmergencyBar.astro';
+import ServiceArea from '../../components/ServiceArea.astro';
+import '../../styles/service-asphalt-shingles.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+const installItems: string[] = [
+  'Complete tear-off of the old roof',
+  'Deck inspection before the new roof goes on',
+  'New underlayment over the whole deck',
+  'Ventilation inspected and corrected',
+  'New flashing around chimneys, walls, and vents',
+  'Architectural shingles installed to GAF spec',
+  'Cleanup every day, and a magnetic nail sweep when we finish',
+  'Warranty registration handled for you',
+];
+
+const factors: { title: string; body: string }[] = [
+  { title: 'The size of your roof', body: 'More roof means more material, more tear-off, and more crew time. We measure it ourselves at the inspection.' },
+  { title: 'Pitch and complexity', body: 'Steep roofs, and roofs with a lot of valleys and angles, take more time and more care to tear off and install.' },
+  { title: 'Layers coming off', body: 'Most roofs have one layer to remove. A second layer adds tear-off and disposal time, and we count the layers at the inspection.' },
+  { title: 'The shingle you choose', body: 'The standard Timberline line covers most homes. Heavier premium profiles in the same line cost more and buy a thicker, longer-lasting shingle.' },
+];
+---
+
+<Layout
+  title="Asphalt Shingle Roofing in Utah | Red Rock Roofing"
+  description="Architectural asphalt shingles for Utah homes. What they are, how they hold up under Utah snow, wind, and high-altitude sun, and what the price depends on."
+>
+  <AnnouncementBar />
+  <Header />
+  <main>
+    <section class="hero svc-hero">
+      <div class="wrap">
+        <div class="svc-hero-grid">
+          <div class="svc-hero-main">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href={base}>Home</a>
+              <span aria-hidden="true">/</span>
+              <a href={base + '#services'}>Residential</a>
+              <span aria-hidden="true">/</span>
+              <span class="here">Asphalt Shingles</span>
+            </nav>
+            <h1>Asphalt shingle roofing for Utah homes</h1>
+            <div class="cta-row">
+              <a class="btn btn-red" href="#estimate">Free Estimate <span class="arr"><Arrow /></span></a>
+            </div>
+          </div>
+          <p class="svc-hero-desc">Architectural shingles are the most common roof in Utah, and GAF Timberline is the line we install most. Here is what they are, how they hold up here, and what drives the price.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="svc-hero-photo">
+      <img src={base + 'images/stock-path-home.jpg'} alt="Utah custom home with an architectural shingle roof at dusk, Wasatch mountains behind" />
+    </div>
+
+    <section class="flush">
+      <div class="wrap">
+        <div class="flush-text reveal">
+          <div class="kicker">The Material</div>
+          <h2>What architectural shingles are</h2>
+          <p>An architectural shingle is a fiberglass asphalt shingle built in two laminated layers. The second layer gives the roof the thick, shadowed profile you see on most Utah homes, and it makes the shingle heavier and tougher than the flat three-tab shingles it replaced.</p>
+          <p>GAF Timberline architectural shingles are what most of our homeowners choose. The colors work well on custom homes, and the line is the standard we measure other shingles against.</p>
+          <a class="gaf-link" href="#">GAF Timberline Shingles</a>
+        </div>
+        <div class="flush-photo">
+          <img src={base + 'images/stock-gallery-shingles.jpg'} alt="Installer nailing architectural shingles along a roof ridge" />
+        </div>
+      </div>
+    </section>
+
+    <section class="holds">
+      <div class="wrap">
+        <div class="holds-graphic" aria-hidden="true">
+          <svg viewBox="0 0 308 400" fill="none">
+            <defs>
+              <linearGradient id="utah-grad" x1="0" y1="0" x2="308" y2="400" gradientUnits="userSpaceOnUse">
+                <stop class="utah-stop-1" offset="0" stop-color="#cb1e06" />
+                <stop class="utah-stop-2" offset=".55" stop-color="#dd2f07" />
+                <stop class="utah-stop-3" offset=".8" stop-color="#ee540e" />
+                <stop class="utah-stop-4" offset="1" stop-color="#f97a1c" />
+              </linearGradient>
+              <clipPath id="utah-clip">
+                <path d="M0 0 H185 V80 H308 V400 H0 Z" />
+              </clipPath>
+              <filter id="utah-grain" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" stitchTiles="stitch" />
+                <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.4 -1.65" />
+              </filter>
+              <g id="wx-flake-spoke">
+                <path d="M0 -56 V56" />
+                <path d="M-12 -35 L0 -48 L12 -35" />
+                <path d="M-12 35 L0 48 L12 35" />
+              </g>
+              <g id="wx-arrow">
+                <path d="M0 -36 V26" />
+                <path d="M-16 8 L0 26 L16 8" />
+              </g>
+            </defs>
+            <path d="M0 0 H185 V80 H308 V400 H0 Z" fill="url(#utah-grad)" />
+            <g clip-path="url(#utah-clip)">
+              <rect x="0" y="0" width="308" height="400" filter="url(#utah-grain)" opacity="0.5" />
+            </g>
+            <g transform="translate(38.8 135.6) scale(0.48)" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+              <g class="wx-icon-snow" transform="translate(88 158)">
+                <use href="#wx-flake-spoke" />
+                <use href="#wx-flake-spoke" transform="rotate(60)" />
+                <use href="#wx-flake-spoke" transform="rotate(120)" />
+              </g>
+              <g class="wx-icon-sun">
+                <circle cx="240" cy="88" r="36" />
+                <path d="M240 43 V27 M240 133 V149 M195 88 H179 M285 88 H301 M208.2 56.2 L196.9 44.9 M271.8 56.2 L283.1 44.9 M208.2 119.8 L196.9 131.1 M271.8 119.8 L283.1 131.1" />
+              </g>
+              <g class="wx-icon-wind" transform="translate(314 96) scale(6.25)" stroke-width="0.88">
+                <path d="M9.59 4.59A2 2 0 1 1 11 8H2" />
+                <path d="M12.59 19.41A2 2 0 1 0 14 16H2" />
+                <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2" />
+              </g>
+              <g class="wx-icon-sun">
+                <use href="#wx-arrow" transform="translate(240 210)" />
+              </g>
+              <g class="wx-icon-snow">
+                <use href="#wx-arrow" transform="translate(145 259.5) rotate(-30)" />
+              </g>
+              <g class="wx-icon-wind">
+                <use href="#wx-arrow" transform="translate(335 259.5) rotate(30)" />
+              </g>
+              <path d="M28 378 L240 258 L452 378" />
+              <path d="M28 408 L240 288 L452 408" />
+            </g>
+          </svg>
+        </div>
+        <div class="holds-text reveal">
+          <div class="kicker">Utah Weather</div>
+          <h2>How they hold up in Utah</h2>
+          <p>They hold up under Utah snow loads, wind, and high-altitude sun. The laminated build handles snow weight and freeze-thaw cycles, the sealant bond resists Wasatch wind, and the granule surface is made to take strong sun at elevation.</p>
+          <p>A typical architectural shingle roof lasts about 25 to 30 years. How close a roof gets to the top of that range depends on ventilation, on installation, and on whether small problems get fixed while they are still small.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cost">
+      <div class="wrap">
+        <div class="cost-grid">
+          <div class="reveal">
+            <div class="kicker">Pricing</div>
+            <h2>What the price depends on</h2>
+            <p class="lede">Architectural shingles are the most affordable roof we install. We measure everything at the inspection and give you one written price before any work starts. Four things drive that price:</p>
+            <div class="cost-photo">
+              <img src={base + 'images/replacement.webp'} alt="Red Rock Roofing installer nailing a new roofing system over synthetic underlayment" />
+            </div>
+          </div>
+          <div class="factors">
+            {factors.map((factor) => (
+              <div class="factor reveal">
+                <h3>{factor.title}</h3>
+                <p>{factor.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fit">
+      <div class="wrap">
+        <div class="fit-text reveal">
+          <div class="kicker">Honest Fit</div>
+          <h2>Right for most Utah homes</h2>
+          <p>For most homes and most budgets, architectural shingles are the right call. They look right on custom homes, they handle Utah weather, and they cost less than every other roof we install.</p>
+          <p>The honest step-up is standing seam metal. It costs more up front, lasts around 50 years, and sheds snow instead of holding it, which is why we install so much of it in the mountain towns. If you plan to stay in the home for decades, it is worth pricing both.</p>
+          <a class="step-link" href={base + 'residential/standing-seam-metal/'}>Explore Standing Seam Metal</a>
+        </div>
+        <div class="fit-photo">
+          <img src={base + 'images/metal.jpg'} alt="Standing seam metal roof panels being installed on a Utah mountain home, snow-capped peaks behind" />
+        </div>
+      </div>
+    </section>
+
+    <section class="install">
+      <div class="wrap">
+        <div class="install-grid">
+          <div class="reveal">
+            <div class="kicker">Installation</div>
+            <h2>How a shingle roof goes on</h2>
+            <p>A shingle roof goes on the same way every full replacement we run does: the old roof comes off, the deck gets checked, and the new system goes down in layers. Nothing gets covered up until it has been looked at.</p>
+            <p>A shingle installation is a roof replacement. The full job, from the first inspection to the final walkthrough, runs the same way:</p>
+            <a class="btn btn-clear" href={base + 'residential/roof-replacement/'}>Roof Replacement <span class="arr"><Arrow /></span></a>
+          </div>
+          <div class="reveal">
+            <ul class="install-list">
+              {installItems.map((item) => (
+                <li><span class="tick">&#10003;</span> {item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-sec">
+      <div class="wrap">
+        <div class="mat-proof reveal">
+          <img src={base + 'images/badge-master-elite.png'} alt="GAF Master Elite factory-certified roofing contractor" />
+          <p>Red Rock is a GAF Master Elite contractor. Fewer than 2% of U.S. roofers earn that status, and it is why we can offer GAF&rsquo;s strongest factory-backed warranty coverage.</p>
+        </div>
+      </div>
+    </section>
+
+    <ServiceArea />
+
+    <Faq />
+    <EstimateForm />
+  </main>
+  <Footer />
+  <EmergencyBar />
+</Layout>

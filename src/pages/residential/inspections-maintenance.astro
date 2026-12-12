@@ -1,0 +1,206 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AnnouncementBar from '../../components/AnnouncementBar.astro';
+import Header from '../../components/Header.astro';
+import Arrow from '../../components/Arrow.astro';
+import Faq from '../../components/Faq.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import Footer from '../../components/Footer.astro';
+import EmergencyBar from '../../components/EmergencyBar.astro';
+import ServiceArea from '../../components/ServiceArea.astro';
+import '../../styles/service-inspections-maintenance.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+const includedItems: string[] = [
+  'Full inspection of the shingles, flashing, and roof penetrations',
+  'Flashing and sealant checked at every chimney, wall, and vent',
+  'Ventilation checked for proper airflow',
+  'Gutters checked for granules and drainage problems',
+  'Photos of everything we find, sent to you in a written report',
+  'Debris cleared from the roof and valleys',
+  'Small fixes handled during the visit, so they do not need a second trip',
+  'An honest call on how much life your roof has left',
+];
+
+const inspectionSteps: { title: string; body: string }[] = [
+  { title: 'Book the visit', body: 'You call or send the form, and we put the visit on the calendar at a time that works for you.' },
+  { title: 'Inspect', body: 'We get on the roof and check the shingles, flashing, sealant, and ventilation, photographing everything as we go.' },
+  { title: 'Photo report', body: 'You get the photos and our findings in writing: what needs attention now, what can wait, and how much life the roof has left.' },
+  { title: 'Maintenance & next steps', body: 'We handle the small fixes during the visit. Anything bigger gets a written price, and the decision is yours, with no pressure either way.' },
+];
+
+const factors: { title: string; body: string }[] = [
+  { title: 'The size of your roof', body: 'More roof takes more time to inspect and maintain. We confirm the size when we book the visit.' },
+  { title: 'Access and pitch', body: 'A steep roof, or one that is hard to get onto safely, takes more time and more care to work on.' },
+  { title: 'Inspection only, or maintenance too', body: 'An inspection on its own costs less than a visit that also includes maintenance work. You choose the scope before we come out.' },
+  { title: 'What we find', body: 'A roof in good shape needs little. Worn sealant, debris, and small repairs add time, and anything beyond the visit is priced in writing first.' },
+];
+---
+
+<Layout
+  title="Roof Inspections & Maintenance in Utah | Red Rock Roofing"
+  description="Roof inspections and preventive maintenance for Utah homes across the Wasatch Front and Wasatch Back. We photograph what we find, handle the small fixes, and tell you honestly how much life your roof has left."
+>
+  <AnnouncementBar />
+  <Header />
+  <main>
+    <section class="hero svc-hero">
+      <div class="wrap">
+        <div class="svc-hero-grid">
+          <div class="svc-hero-main">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href={base}>Home</a>
+              <span aria-hidden="true">/</span>
+              <a href={base + '#services'}>Residential</a>
+              <span aria-hidden="true">/</span>
+              <span class="here">Inspections &amp; Maintenance</span>
+            </nav>
+            <h1>Roof inspections and maintenance for Utah homes</h1>
+            <div class="cta-row">
+              <a class="btn btn-red" href="#estimate">Free Estimate <span class="arr"><Arrow /></span></a>
+            </div>
+          </div>
+          <p class="svc-hero-desc">We get on the roof, photograph everything we find, handle the small fixes on the spot, and tell you honestly how much life your roof has left.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="svc-hero-photo">
+      <img src={base + 'images/stock-path-home.jpg'} alt="Custom Utah home with a slate roof at dusk beneath the Wasatch mountains" />
+    </div>
+
+    <div class="route-strip">
+      <div class="wrap">
+        <p>Dealing with an active leak or storm damage? That is a repair, not an inspection, and it should not wait for one.</p>
+        <a class="btn btn-clear" href={base + 'residential/repairs/'}>Repairs <span class="arr"><Arrow /></span></a>
+      </div>
+    </div>
+
+    <section class="flush">
+      <div class="wrap">
+        <div class="flush-text reveal">
+          <div class="kicker">Catch It Early</div>
+          <h2>Small problems get expensive when nobody looks</h2>
+          <p>Most roof damage does not start as a leak. It starts as cracked sealant, a lifted shingle, or flashing that has pulled loose, and it can sit there for years while water works its way in.</p>
+          <p>An inspection catches those problems while they are still small and cheap to fix. We get on the roof, photograph what we find, and tell you straight what needs attention now, what can wait, and what looks fine.</p>
+        </div>
+        <div class="flush-photo">
+          <img src={base + 'images/stock-gallery-inspection.jpg'} alt="Drone view over a completed architectural shingle roof on a custom home" />
+        </div>
+      </div>
+    </section>
+
+    <section class="incl">
+      <div class="wrap">
+        <div class="incl-grid">
+          <div class="reveal">
+            <h2>What is included in an inspection and maintenance visit</h2>
+            <p class="incl-lede">One visit covers the inspection and the maintenance:</p>
+            <ul class="incl-list">
+              {includedItems.map((item) => (
+                <li><span class="tick">&#10003;</span> {item}</li>
+              ))}
+            </ul>
+          </div>
+          <figure class="pull reveal">
+            <img class="g-badge-w" src={base + 'images/badge-google-white.webp'} alt="Google rating 5.0 stars" />
+            <blockquote>&ldquo;They found cracked sealant around a vent that I never would have seen from the ground. The report had photos of everything, they fixed the small stuff the same visit, and told me the rest of the roof has years left in it.&rdquo;</blockquote>
+            <figcaption>Mark Jensen, Sandy</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="materials">
+      <div class="wrap">
+        <h2>Inspections find the problems, maintenance keeps them small</h2>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/inspection.jpg'} alt="Red Rock Roofing inspector examining shingles with a clipboard during a roof inspection" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round">
+              <circle cx="21" cy="21" r="11" />
+              <path d="M29.5 29.5 L40 40" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Roof inspections</h3>
+            <p>We get on the roof and check the shingles, flashing, sealant, and ventilation up close, then send you photos and a written report of what we found and how much life the roof has left.</p>
+          </div>
+          <a class="mat-explore" href="#estimate">Schedule an Inspection</a>
+        </div>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/stock-gallery-shingles.jpg'} alt="Ridge shingles being nailed down during a roof installation" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 5 L40 11 V24 C40 34 33 40 24 43 C15 40 8 34 8 24 V11 Z" />
+              <path d="M16.5 24 L22 29.5 L32 19" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Preventive maintenance</h3>
+            <p>We clear debris, reseal where the sealant has cracked, and take care of the small fixes on the spot, so minor wear never gets the chance to become a leak.</p>
+          </div>
+          <a class="mat-explore" href="#estimate">Schedule Maintenance</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="proc" id="process">
+      <div class="wrap">
+        <div class="kicker">Our Process</div>
+        <h2>You see everything we see</h2>
+        <p class="proc-sub">Here is how the visit runs, from booking to the written report.</p>
+        <div class="proc-steps">
+          {inspectionSteps.map((step, i) => (
+            <div class="pstep reveal">
+              <div class="pn">{i + 1}</div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          ))}
+        </div>
+        <div class="surprise reveal">
+          <h3>If we find something serious</h3>
+          <p>Sometimes an inspection turns up damage that maintenance cannot fix, like worn-out shingles or rotten decking. We show you the photos and give you the price to fix it in writing before any work starts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <p class="band-line reveal">A roof that gets looked after lasts longer and costs less to own</p>
+      </div>
+    </section>
+
+    <section class="cost">
+      <div class="wrap">
+        <div class="cost-grid">
+          <div class="reveal">
+            <div class="kicker">Pricing</div>
+            <h2>What the price depends on</h2>
+            <p class="lede">The price of the visit is set before we come out, and anything we find beyond it is priced in writing before extra work starts. Four things drive that price:</p>
+            <div class="cost-photo">
+              <img src={base + 'images/stock-gallery-luxury.jpg'} alt="Completed luxury custom home and roof at dusk in Eden" />
+            </div>
+          </div>
+          <div class="factors">
+            {factors.map((factor) => (
+              <div class="factor reveal">
+                <h3>{factor.title}</h3>
+                <p>{factor.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ServiceArea />
+
+    <Faq />
+    <EstimateForm />
+  </main>
+  <Footer />
+  <EmergencyBar />
+</Layout>

@@ -1,0 +1,13 @@
+.about .split {
+  gap: 56px;
+  align-items: center;
+}
+
+.about .imgbox img {
+  aspect-ratio: 4/4.4;
+}
+
+.about h2 {
+  font-size: 36px;
+  margin-bottom: 16px;
+}

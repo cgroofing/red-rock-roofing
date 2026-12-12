@@ -1,0 +1,14 @@
+---
+import { towns } from '../data/site';
+---
+
+<section class="area" id="area">
+  <div class="wrap">
+    <div class="kicker">Our Reach</div>
+    <h2>Serving the Wasatch Front &amp; Back</h2>
+    <p>Based in Lehi, serving Ogden to Park City to Provo.</p>
+    <div class="chips">
+      {towns.map((town) => <span>{town}</span>)}
+    </div>
+  </div>
+</section>

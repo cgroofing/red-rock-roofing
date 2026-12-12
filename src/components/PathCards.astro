@@ -1,0 +1,39 @@
+---
+import Arrow from './Arrow.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const cards = [
+  {
+    tag: 'Residential',
+    title: 'Roofing for your home',
+    body: 'Replacement, new construction, inspections, repairs, and solar, done to a higher standard.',
+    img: base + 'images/stock-path-home.jpg',
+    href: '#services',
+  },
+  {
+    tag: 'Commercial',
+    title: 'Roofing for your property',
+    body: 'Low-slope systems, metal, coatings, and maintenance programs for commercial properties.',
+    img: base + 'images/commercial.jpg',
+    href: '#commercial',
+  },
+];
+---
+
+<section class="paths">
+  <div class="wrap">
+    <h2 class="paths-title">How can we help?</h2>
+    <div class="paths-grid">
+      {cards.map((card) => (
+        <a class="path-card reveal" href={card.href}>
+          <div class="pc-photo"><img class="bg" src={card.img} alt="" aria-hidden="true" /><span class="pc-go"><Arrow /></span></div>
+          <div class="pc-body">
+            <span class="pc-tag">{card.tag}</span>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

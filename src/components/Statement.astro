@@ -1,0 +1,14 @@
+---
+import BadgeRow from './BadgeRow.astro';
+import Reviews from './Reviews.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+---
+
+<section class="statement" id="reviews">
+  <div class="wrap">
+    <h2><img class="wm" src={base + 'images/logo.png'} alt="" aria-hidden="true" />Most homeowners only replace a roof once or twice in their lifetime. <span class="r">Getting it right matters.</span></h2>
+    <BadgeRow />
+    <Reviews />
+  </div>
+</section>

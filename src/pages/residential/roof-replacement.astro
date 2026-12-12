@@ -1,0 +1,221 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AnnouncementBar from '../../components/AnnouncementBar.astro';
+import Header from '../../components/Header.astro';
+import Arrow from '../../components/Arrow.astro';
+import Faq from '../../components/Faq.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import Footer from '../../components/Footer.astro';
+import EmergencyBar from '../../components/EmergencyBar.astro';
+import ServiceArea from '../../components/ServiceArea.astro';
+import { reviews } from '../../data/site';
+import '../../styles/service-replacement.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const sarah = reviews.find((review) => review.who === 'Sarah Mitchell, Lehi') ?? reviews[1];
+
+const includedItems: string[] = [
+  'Complete tear-off of the old roof',
+  'Deck inspection before the new roof goes on',
+  'New underlayment over the whole deck',
+  'Ventilation inspected and corrected',
+  'New flashing around chimneys, walls, and vents',
+  'Landscaping and driveways protected during the job',
+  'Cleanup every day, and a magnetic nail sweep when we finish',
+  'Warranty registration handled for you',
+];
+
+const replacementSteps: { title: string; body: string }[] = [
+  { title: 'Inspection', body: 'We get on the roof, document its condition with photos, and tell you honestly what it needs and what it does not.' },
+  { title: 'Written estimate', body: 'A detailed, itemized estimate with materials, scope, and pricing in writing, so you can decide without a sales pitch.' },
+  { title: 'Installation', body: 'We tear off in sections and dry the roof in the same day, so your home is never left open to the weather. You get photo updates while the work is underway.' },
+  { title: 'Walkthrough & warranty', body: 'We clean up, sweep the yard with a magnet for stray nails, walk the finished roof with you, and register your warranty before we call it done.' },
+];
+
+const factors: { title: string; body: string }[] = [
+  { title: 'The size of your roof', body: 'More roof means more material, more tear-off, and more crew time. We measure it ourselves at the inspection.' },
+  { title: 'Pitch and complexity', body: 'Steep roofs, and roofs with a lot of valleys and angles, take more time and more care to tear off and install.' },
+  { title: 'Layers coming off', body: 'Most roofs have one layer to remove. A second layer adds tear-off and disposal time, and we count the layers at the inspection.' },
+  { title: 'The material you choose', body: 'Architectural shingles cost less than standing seam metal. Your written estimate prices the system you choose, itemized, so you can see where the money goes.' },
+];
+---
+
+<Layout
+  title="Roof Replacement in Utah | Red Rock Roofing"
+  description="Roof replacement for Utah custom homes across the Wasatch Front and Wasatch Back. We inspect first and tell you honestly whether you need a new roof or just a repair."
+>
+  <AnnouncementBar />
+  <Header />
+  <main>
+    <section class="hero svc-hero">
+      <div class="wrap">
+        <div class="svc-hero-grid">
+          <div class="svc-hero-main">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href={base}>Home</a>
+              <span aria-hidden="true">/</span>
+              <a href={base + '#services'}>Residential</a>
+              <span aria-hidden="true">/</span>
+              <span class="here">Roof Replacement</span>
+            </nav>
+            <h1>Roof replacement for Utah custom homes</h1>
+            <div class="cta-row">
+              <a class="btn btn-red" href="#estimate">Free Estimate <span class="arr"><Arrow /></span></a>
+            </div>
+          </div>
+          <p class="svc-hero-desc">We tear off the old roof and install a new system built for Utah snow, wind, and high-altitude sun, and we send you photos of the work while it happens.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="svc-hero-photo">
+      <img src={base + 'images/shingle-install.jpg'} alt="Installer hand-placing architectural shingles on a roof slope" />
+    </div>
+
+    <div class="route-strip">
+      <div class="wrap">
+        <p>Replacing a roof on a commercial property? Commercial replacements are scoped and scheduled differently.</p>
+        <a class="btn btn-clear" href={base + 'commercial/roof-replacement/'}>Commercial Roofing <span class="arr"><Arrow /></span></a>
+      </div>
+    </div>
+
+    <section class="flush">
+      <div class="wrap">
+        <div class="flush-text reveal">
+          <div class="kicker">Repair or Replace</div>
+          <h2>We will tell you if a repair is enough</h2>
+          <p>A worn-out roof and a roof with one fixable problem can look a lot alike from the ground. The signs a roof is near the end are usually plain to see once you are up there: shingles curling or cracking, granules collecting in the gutters, stains on the ceiling below, and leaks that keep coming back.</p>
+          <p>That is why we start with an inspection, not a sales pitch. We get on the roof, photograph what we find, and tell you straight whether you need a replacement or whether a repair will fix it. If a repair will do it, we quote the repair.</p>
+        </div>
+        <div class="flush-photo">
+          <img src={base + 'images/inspection.jpg'} alt="Red Rock Roofing inspector examining shingles with a clipboard during a roof inspection" />
+        </div>
+      </div>
+    </section>
+
+    <section class="incl">
+      <div class="wrap">
+        <div class="incl-grid">
+          <div class="reveal">
+            <h2>What is included in a replacement</h2>
+            <p class="incl-lede">The written price we give you covers the whole job:</p>
+            <ul class="incl-list">
+              {includedItems.map((item) => (
+                <li><span class="tick">&#10003;</span> {item}</li>
+              ))}
+            </ul>
+          </div>
+          <figure class="pull reveal">
+            <img class="g-badge-w" src={base + 'images/badge-google-white.webp'} alt="Google rating 5.0 stars" />
+            <blockquote>&ldquo;{sarah.quote}&rdquo;</blockquote>
+            <figcaption>{sarah.who}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="materials">
+      <div class="wrap">
+        <h2>Most of our replacements are shingles or standing seam metal</h2>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/shingle-install.jpg'} alt="Installer hand-placing architectural shingles on a roof slope" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round">
+              <rect x="6" y="8" width="36" height="32" rx="3" />
+              <path d="M6 18.67 H42" />
+              <path d="M6 29.33 H42" />
+              <path d="M18 8 V18.67" />
+              <path d="M30 8 V18.67" />
+              <path d="M12 18.67 V29.33" />
+              <path d="M24 18.67 V29.33" />
+              <path d="M36 18.67 V29.33" />
+              <path d="M18 29.33 V40" />
+              <path d="M30 29.33 V40" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Architectural shingles</h3>
+            <p>GAF Timberline architectural shingles are what most of our homeowners choose. They hold up under Utah snow loads, wind, and high-altitude sun, and the color options work well on custom homes.</p>
+          </div>
+          <a class="mat-explore" href={base + 'residential/asphalt-shingles/'}>Explore Asphalt Shingles</a>
+        </div>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/metal.jpg'} alt="Standing seam metal panel installation in progress" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round">
+              <rect x="9" y="6" width="30" height="36" rx="3" />
+              <path d="M19 6 V42" />
+              <path d="M29 6 V42" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Standing seam metal</h3>
+            <p>Standing seam metal costs more up front and is built to last for decades. It sheds snow well, so we install a lot of it in Park City and the other mountain towns.</p>
+          </div>
+          <a class="mat-explore" href={base + 'residential/standing-seam-metal/'}>Explore Standing Seam Metal</a>
+        </div>
+        <div class="mat-proof reveal">
+          <img src={base + 'images/badge-master-elite.png'} alt="GAF Master Elite factory-certified roofing contractor" />
+          <p>Red Rock is a GAF Master Elite contractor. Fewer than 2% of U.S. roofers earn that status, and it is why we can offer GAF&rsquo;s strongest factory-backed warranty coverage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proc" id="process">
+      <div class="wrap">
+        <div class="kicker">Our Process</div>
+        <h2>Most homes are done in a few days</h2>
+        <p class="proc-sub">Here is how the job runs, from the first look at your roof to the final walkthrough.</p>
+        <div class="proc-steps">
+          {replacementSteps.map((step, i) => (
+            <div class="pstep reveal">
+              <div class="pn">{i + 1}</div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          ))}
+        </div>
+        <div class="surprise reveal">
+          <h3>If we find bad decking under the old roof</h3>
+          <p>It happens. Tear-off sometimes turns up rotten wood that nobody could see from above. We photograph what we find and give you the price to fix it in writing before any extra work starts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <p class="band-line reveal">When the job is done, the roof is finished, the yard is clean, and the warranty is in your name</p>
+      </div>
+    </section>
+
+    <section class="cost">
+      <div class="wrap">
+        <div class="cost-grid">
+          <div class="reveal">
+            <div class="kicker">Pricing</div>
+            <h2>What the price depends on</h2>
+            <p class="lede">We measure everything at the inspection and give you one written price before any work starts. Four things drive that price:</p>
+            <div class="cost-photo">
+              <img src={base + 'images/replacement.webp'} alt="Red Rock Roofing installer nailing a new roofing system over synthetic underlayment" />
+            </div>
+          </div>
+          <div class="factors">
+            {factors.map((factor) => (
+              <div class="factor reveal">
+                <h3>{factor.title}</h3>
+                <p>{factor.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ServiceArea />
+
+    <Faq />
+    <EstimateForm />
+  </main>
+  <Footer />
+  <EmergencyBar />
+</Layout>

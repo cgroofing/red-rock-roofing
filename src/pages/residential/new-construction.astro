@@ -1,0 +1,220 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AnnouncementBar from '../../components/AnnouncementBar.astro';
+import Header from '../../components/Header.astro';
+import Arrow from '../../components/Arrow.astro';
+import Faq from '../../components/Faq.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import Footer from '../../components/Footer.astro';
+import EmergencyBar from '../../components/EmergencyBar.astro';
+import ServiceArea from '../../components/ServiceArea.astro';
+import '../../styles/service-new-construction.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+const includedItems: string[] = [
+  'Help choosing the system and materials that fit your design',
+  'Coordination with your builder and architect from the first drawings',
+  'New underlayment over the whole deck',
+  'Ventilation planned and installed with the roof',
+  'New flashing around chimneys, walls, and vents',
+  'Installation timed to the build schedule',
+  'Photo updates while the work is underway',
+  'Cleanup and a magnetic nail sweep when we finish',
+  'Warranty registration handled for you',
+];
+
+const constructionSteps: { title: string; body: string }[] = [
+  { title: 'Planning', body: 'We meet with you, your builder, and your architect while the drawings are still flexible, and help choose the system that fits the design.' },
+  { title: 'Written estimate', body: 'A detailed, itemized estimate with materials, scope, and pricing in writing, so the roof is priced before the build reaches it.' },
+  { title: 'Installation', body: 'As soon as the deck is ready, we dry the roof in and install to manufacturer spec. You and your builder get photo updates while the work is underway.' },
+  { title: 'Walkthrough & warranty', body: 'We clean up, sweep the site with a magnet for stray nails, walk the finished roof with you, and register your warranty before we call it done.' },
+];
+
+const factors: { title: string; body: string }[] = [
+  { title: 'The size of your roof', body: 'More roof means more material and more crew time. We measure from your plans and confirm the measurements on site.' },
+  { title: 'Pitch', body: 'Steep roofs take more time and more care to install safely, and many custom homes are steep by design.' },
+  { title: 'The complexity of the design', body: 'Valleys, dormers, and intersecting roof lines take more flashing and more finish work to get right.' },
+  { title: 'The material you choose', body: 'Architectural shingles cost less than standing seam metal. Your written estimate prices the system you choose, itemized, so you can see where the money goes.' },
+];
+---
+
+<Layout
+  title="New Construction Roofing in Utah | Red Rock Roofing"
+  description="New construction roofing for Utah custom homes across the Wasatch Front and Wasatch Back. We plan the roof with your builder and architect, install it on the build schedule, and register your warranty."
+>
+  <AnnouncementBar />
+  <Header />
+  <main>
+    <section class="hero svc-hero">
+      <div class="wrap">
+        <div class="svc-hero-grid">
+          <div class="svc-hero-main">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href={base}>Home</a>
+              <span aria-hidden="true">/</span>
+              <a href={base + '#services'}>Residential</a>
+              <span aria-hidden="true">/</span>
+              <span class="here">New Construction</span>
+            </nav>
+            <h1>Roofing for new Utah custom homes</h1>
+            <div class="cta-row">
+              <a class="btn btn-red" href="#estimate">Free Estimate <span class="arr"><Arrow /></span></a>
+            </div>
+          </div>
+          <p class="svc-hero-desc">We plan the roof with your builder and architect from the first drawings, install it on the build schedule, and send you photos while the work happens.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="svc-hero-photo">
+      <img src={base + 'images/new-construction.jpg'} alt="Custom Utah home under construction with underlayment on the roof deck and standing seam metal going on the porch roof" />
+    </div>
+
+    <div class="route-strip">
+      <div class="wrap">
+        <p>Building custom homes? We work directly with builders and architects from the first drawings to the final walkthrough.</p>
+        <a class="btn btn-clear" href={base + '#luxury'}>For Builders <span class="arr"><Arrow /></span></a>
+      </div>
+    </div>
+
+    <section class="flush">
+      <div class="wrap">
+        <div class="flush-text reveal">
+          <div class="kicker">Plan It Early</div>
+          <h2>The roof belongs in the plans from the start</h2>
+          <p>On a custom home, the roof touches everything: the framing, the ventilation, the snow load, and the way the finished house looks. Decided late, it can hold up other trades and force compromises nobody wanted.</p>
+          <p>That is why we come in early, while the drawings are still flexible. We help you and your builder choose the system that fits the design, price it in writing, and schedule the install so the build keeps moving.</p>
+        </div>
+        <div class="flush-photo">
+          <img src={base + 'images/stock-gallery-construction.jpg'} alt="Roof trusses set on a custom home under construction" />
+        </div>
+      </div>
+    </section>
+
+    <section class="incl">
+      <div class="wrap">
+        <div class="incl-grid">
+          <div class="reveal">
+            <h2>What is included in a new construction roof</h2>
+            <p class="incl-lede">The written price we give you covers the whole job:</p>
+            <ul class="incl-list">
+              {includedItems.map((item) => (
+                <li><span class="tick">&#10003;</span> {item}</li>
+              ))}
+            </ul>
+          </div>
+          <figure class="pull reveal">
+            <img class="g-badge-w" src={base + 'images/badge-google-white.webp'} alt="Google rating 5.0 stars" />
+            <blockquote>&ldquo;They planned the roof with our builder from the first drawings, so nothing about it was an afterthought. We got photo updates while it went on, it finished right on the build schedule, and it looks exactly like the house we designed.&rdquo;</blockquote>
+            <figcaption>Emily Carter, Draper</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="materials">
+      <div class="wrap">
+        <h2>Most of our new construction roofs are shingles or standing seam metal</h2>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/stock-gallery-shingles.jpg'} alt="Ridge shingles being nailed down during a roof installation" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round">
+              <rect x="6" y="8" width="36" height="32" rx="3" />
+              <path d="M6 18.67 H42" />
+              <path d="M6 29.33 H42" />
+              <path d="M18 8 V18.67" />
+              <path d="M30 8 V18.67" />
+              <path d="M12 18.67 V29.33" />
+              <path d="M24 18.67 V29.33" />
+              <path d="M36 18.67 V29.33" />
+              <path d="M18 29.33 V40" />
+              <path d="M30 29.33 V40" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Architectural shingles</h3>
+            <p>GAF Timberline architectural shingles are what most of our homeowners choose. They hold up under Utah snow loads, wind, and high-altitude sun, and the color options work well on new custom homes.</p>
+          </div>
+          <a class="mat-explore" href={base + 'residential/asphalt-shingles/'}>Explore Asphalt Shingles</a>
+        </div>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/metal.jpg'} alt="Standing seam metal panel installation in progress" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round">
+              <rect x="9" y="6" width="30" height="36" rx="3" />
+              <path d="M19 6 V42" />
+              <path d="M29 6 V42" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Standing seam metal</h3>
+            <p>Standing seam metal costs more up front and is built to last for decades. It sheds snow well, so we install a lot of it in Park City and the other mountain towns.</p>
+          </div>
+          <a class="mat-explore" href={base + 'residential/standing-seam-metal/'}>Explore Standing Seam Metal</a>
+        </div>
+        <div class="mat-proof reveal">
+          <img src={base + 'images/badge-master-elite.png'} alt="GAF Master Elite factory-certified roofing contractor" />
+          <p>Red Rock is a GAF Master Elite contractor. Fewer than 2% of U.S. roofers earn that status, and it is why we can offer GAF&rsquo;s strongest factory-backed warranty coverage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proc" id="process">
+      <div class="wrap">
+        <div class="kicker">Our Process</div>
+        <h2>We keep the roof on the build schedule</h2>
+        <p class="proc-sub">Here is how the job runs, from the first drawings to the final walkthrough.</p>
+        <div class="proc-steps">
+          {constructionSteps.map((step, i) => (
+            <div class="pstep reveal">
+              <div class="pn">{i + 1}</div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          ))}
+        </div>
+        <div class="surprise reveal">
+          <h3>If the build schedule moves, we move with it</h3>
+          <p>Framing and weather can shift a build by days or weeks. We stay in contact with your builder and hold our place in the schedule, so the roof goes on as soon as the deck is ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <p class="band-line reveal">When the job is done, the roof is finished, the build is dried in, and the warranty is in your name</p>
+      </div>
+    </section>
+
+    <section class="cost">
+      <div class="wrap">
+        <div class="cost-grid">
+          <div class="reveal">
+            <div class="kicker">Pricing</div>
+            <h2>What the price depends on</h2>
+            <p class="lede">We price the roof from your plans and give you one written price before any work starts. Four things drive that price:</p>
+            <div class="cost-photo">
+              <img src={base + 'images/stock-gallery-inspection.jpg'} alt="Drone view over a completed architectural shingle roof on a custom home" />
+            </div>
+          </div>
+          <div class="factors">
+            {factors.map((factor) => (
+              <div class="factor reveal">
+                <h3>{factor.title}</h3>
+                <p>{factor.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ServiceArea />
+
+    <Faq />
+    <EstimateForm />
+  </main>
+  <Footer />
+  <EmergencyBar />
+</Layout>

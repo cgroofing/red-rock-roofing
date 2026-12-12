@@ -1,0 +1,21 @@
+---
+import Arrow from './Arrow.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+---
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <div class="kicker">Meet the Owner</div>
+        <h2>Working with Caleb Green</h2>
+        <p>When you hire Red Rock Roofing, you work directly with the person running the show. Caleb built this company on a simple standard: install the industry&rsquo;s best materials to exact manufacturer specs, and treat every home like family. He stays personally involved across Utah, working directly with homeowners, custom builders, architects, and property managers from the first phone call to the final walkthrough.</p>
+        <div style="margin-top:24px"><a class="btn btn-red" href="#estimate">Talk to Caleb <span class="arr"><Arrow /></span></a></div>
+      </div>
+      <div class="imgbox reveal">
+        <img src={base + 'images/caleb-portrait.jpg'} alt="Caleb Green, owner of Red Rock Roofing, standing in front of a completed custom home" />
+      </div>
+    </div>
+  </div>
+</section>

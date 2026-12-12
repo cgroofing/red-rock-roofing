@@ -1,0 +1,26 @@
+---
+import Arrow from './Arrow.astro';
+import { solarCards } from '../data/site';
+---
+
+<section class="solar" id="solar">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Products &middot; GAF Timberline Solar</div>
+      <h2>Solar shingles that power your home</h2>
+      <p>Timberline Solar shingles from GAF Energy are the first solar shingles that nail down like a roof, because they are part of the roof. No rack-mounted panels, no separate solar contractor, and one crew accountable for the whole system.</p>
+      <div class="cta-row"><a class="btn btn-red" href="#estimate">Get a Solar Estimate <span class="arr"><Arrow /></span></a></div>
+    </div>
+    <div class="solar-grid">
+      {solarCards.map((card) => (
+        <div class="solar-card reveal">
+          <img src={card.src} alt={card.alt} />
+          <div class="sc-body">
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

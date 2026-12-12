@@ -1,0 +1,65 @@
+.mfr .sec-head {
+  text-align: center;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.mfr h2 {
+  font-size: 36px;
+  margin-bottom: 14px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mfr-wall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 22px 40px;
+  margin-top: 48px;
+}
+
+.mfr-wall img {
+  height: 58px;
+  width: auto;
+  object-fit: contain;
+}
+
+.mfr-wall img.tall {
+  height: 70px;
+}
+
+.cred-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+  margin-top: 48px;
+}
+
+.cred-card {
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 28px 24px;
+}
+
+.cred-card .cred-tag {
+  font-family: var(--font-head);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.cred-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.cred-card p {
+  font-size: 14.5px;
+}

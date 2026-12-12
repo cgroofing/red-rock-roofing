@@ -1,0 +1,26 @@
+---
+import Arrow from './Arrow.astro';
+import { commercialSystems } from '../data/site';
+---
+
+<section class="commercial" id="commercial">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Commercial Roofing</div>
+      <h2>Installation and maintenance for commercial properties</h2>
+      <p class="intro">A commercial roof protects inventory, tenants, and operations. We install and maintain the systems property owners and managers across Utah rely on, and we document every job so you always know what is over your head.</p>
+    </div>
+    <div class="sys-grid">
+      {commercialSystems.map((card) => (
+        <div class="sys-card reveal">
+          <span class="tag">{card.tag}</span>
+          <h3>{card.title}</h3>
+          <p>{card.body}</p>
+        </div>
+      ))}
+    </div>
+    <div class="cta-row" style="margin-top:42px;display:flex;gap:14px;flex-wrap:wrap">
+      <a class="btn btn-red" href="#estimate">Request Assessment <span class="arr"><Arrow /></span></a>
+    </div>
+  </div>
+</section>

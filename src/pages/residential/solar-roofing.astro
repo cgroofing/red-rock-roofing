@@ -1,0 +1,220 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AnnouncementBar from '../../components/AnnouncementBar.astro';
+import Header from '../../components/Header.astro';
+import Arrow from '../../components/Arrow.astro';
+import Faq from '../../components/Faq.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import Footer from '../../components/Footer.astro';
+import EmergencyBar from '../../components/EmergencyBar.astro';
+import ServiceArea from '../../components/ServiceArea.astro';
+import '../../styles/service-solar.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+const includedItems: string[] = [
+  'Roof and sun assessment before anything is designed',
+  'Timberline Solar shingles from GAF Energy, installed as part of the roof',
+  'Timberline shingles matched across the rest of the roof',
+  'No rack-mounted panels, and no separate solar contractor',
+  'Battery storage worked into the plan if you want it',
+  'Permits, HOA approvals, and the utility connection handled',
+  'Photo updates while the work is underway',
+  'Roof and solar covered as one system, warranty registered for you',
+];
+
+const solarSteps: { title: string; body: string }[] = [
+  { title: 'Assessment', body: 'We get on the roof, check its age and condition, and map which slopes get the sun a solar roof needs.' },
+  { title: 'Design', body: 'We design the system around your roof and your home, then give you one written estimate for the roof and the solar together.' },
+  { title: 'Installation', body: 'One crew installs the roof and the solar shingles as a single system, and you get photo updates while the work is underway.' },
+  { title: 'Activation & warranty', body: 'We handle the utility connection, switch the system on with you, and register the roof and the solar under one warranty.' },
+];
+
+const factors: { title: string; body: string }[] = [
+  { title: 'The size of the system', body: 'More solar shingles means more power and more cost. We size the system to your roof and your home, and the size is settled in the design, in writing.' },
+  { title: 'Whether a new roof is part of the job', body: 'Solar shingles go on as part of a roof. When the rest of the roof is replaced at the same time, the roof and the solar are priced as one job.' },
+  { title: 'Pitch and complexity', body: 'Steep roofs, and roofs with a lot of valleys and angles, take more time and more care to install.' },
+  { title: 'Electrical work and storage', body: 'Most homes need some electrical work to connect the system, and battery storage adds to the price if you choose it. Both are itemized in the written estimate.' },
+];
+---
+
+<Layout
+  title="Solar Roofing in Utah | Red Rock Roofing"
+  description="Solar roofing for Utah homes across the Wasatch Front and Wasatch Back. Timberline Solar shingles from GAF Energy, installed as part of the roof by a GAF Master Elite contractor, with one warranty covering roof and solar."
+>
+  <AnnouncementBar />
+  <Header />
+  <main>
+    <section class="hero svc-hero">
+      <div class="wrap">
+        <div class="svc-hero-grid">
+          <div class="svc-hero-main">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href={base}>Home</a>
+              <span aria-hidden="true">/</span>
+              <a href={base + '#services'}>Residential</a>
+              <span aria-hidden="true">/</span>
+              <span class="here">Solar Roofing</span>
+            </nav>
+            <h1>Solar roofing for Utah homes</h1>
+            <div class="cta-row">
+              <a class="btn btn-red" href="#estimate">Free Estimate <span class="arr"><Arrow /></span></a>
+            </div>
+          </div>
+          <p class="svc-hero-desc">Timberline Solar shingles are part of the roof itself, not panels bolted on top. One crew installs your roof and your solar, and one warranty covers both.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="svc-hero-photo">
+      <img src={base + 'images/stock-solar-warranty.jpg'} alt="Aerial view of a home with a Timberline Solar shingle roof installed as one system" />
+    </div>
+
+    <div class="route-strip">
+      <div class="wrap">
+        <p>Solar shingles are part of a new roof, not an add-on to an old one. If your roof is worn, we plan the replacement and the solar as one job.</p>
+        <a class="btn btn-clear" href={base + 'residential/roof-replacement/'}>Roof Replacement <span class="arr"><Arrow /></span></a>
+      </div>
+    </div>
+
+    <section class="flush">
+      <div class="wrap">
+        <div class="flush-text reveal">
+          <div class="kicker">Start With the Roof</div>
+          <h2>The roof and the solar are one decision</h2>
+          <p>Timberline Solar shingles are roofing. They nail down as part of the roof system, so the roof underneath them has to be sound, and the slopes that carry them have to get real sun.</p>
+          <p>That is why we assess the roof first. If it has years of life left, we design the solar around it. If it is near the end, doing the two in the wrong order means paying to redo work later, so we plan the new roof and the solar as one job from the start.</p>
+        </div>
+        <div class="flush-photo">
+          <img src={base + 'images/solar-compatible.jpg'} alt="Home with Timberline Solar shingles blended into a Timberline shingle roof" />
+        </div>
+      </div>
+    </section>
+
+    <section class="incl">
+      <div class="wrap">
+        <div class="incl-grid">
+          <div class="reveal">
+            <h2>What is included in a solar roof</h2>
+            <p class="incl-lede">The written price we give you covers the whole job:</p>
+            <ul class="incl-list">
+              {includedItems.map((item) => (
+                <li><span class="tick">&#10003;</span> {item}</li>
+              ))}
+            </ul>
+          </div>
+          <figure class="pull reveal">
+            <img class="g-badge-w" src={base + 'images/badge-google-white.webp'} alt="Google rating 5.0 stars" />
+            <blockquote>&ldquo;Our roof was at the end of its life, so we had the solar shingles installed as part of the new roof. They look like a regular roof, one crew did the whole job, and we never had to deal with a separate solar company.&rdquo;</blockquote>
+            <figcaption>Steve Callahan, Bountiful</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="materials">
+      <div class="wrap">
+        <h2>Solar that is part of the roof, not bolted onto it</h2>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/solar-explore.jpg'} alt="Stone custom home with a Timberline Solar shingle roof" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round">
+              <circle cx="24" cy="24" r="9" />
+              <path d="M24 6 V11" />
+              <path d="M24 37 V42" />
+              <path d="M6 24 H11" />
+              <path d="M37 24 H42" />
+              <path d="M11.5 11.5 L15 15" />
+              <path d="M33 33 L36.5 36.5" />
+              <path d="M36.5 11.5 L33 15" />
+              <path d="M15 33 L11.5 36.5" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Timberline Solar shingles</h3>
+            <p>Solar shingles from GAF Energy that nail down like a roof, because they are the roof. They blend with Timberline shingles for a clean, low-profile look that HOAs and architects approve.</p>
+          </div>
+          <a class="mat-explore" href="#estimate">Get a Solar Estimate</a>
+        </div>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/solar-battery.jpg'} alt="Homeowners in front of their home with a solar shingle roof and battery storage" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="16" width="32" height="17" rx="3" />
+              <path d="M42 21.5 V27.5" />
+              <path d="M13.5 21.5 V28" />
+              <path d="M21 21.5 V28" />
+              <path d="M28.5 21.5 V28" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Battery storage</h3>
+            <p>Pair your solar roof with battery storage to use more of the power you make, and to keep the lights on when the grid goes down.</p>
+          </div>
+          <a class="mat-explore" href="#estimate">Plan Solar With Storage</a>
+        </div>
+        <div class="mat-proof reveal">
+          <img src={base + 'images/badge-master-elite.png'} alt="GAF Master Elite factory-certified roofing contractor" />
+          <p>Red Rock is a GAF Master Elite contractor, and Timberline Solar is a GAF Energy system. Installed together by one certified crew, your roof and your solar are covered as one system.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proc" id="process">
+      <div class="wrap">
+        <div class="kicker">Our Process</div>
+        <h2>One crew handles the roof and the solar</h2>
+        <p class="proc-sub">Here is how a solar roof runs, from the first look at your roof to the day the system switches on.</p>
+        <div class="proc-steps">
+          {solarSteps.map((step, i) => (
+            <div class="pstep reveal">
+              <div class="pn">{i + 1}</div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          ))}
+        </div>
+        <div class="surprise reveal">
+          <h3>If your roof is not ready for solar</h3>
+          <p>It happens. If the assessment shows the roof is worn, or the slopes that get sun are too broken up, we tell you before anything is designed. Sometimes the honest answer is a new roof and solar together, and sometimes it is to wait. Either way, you hear it from the inspection, not a sales pitch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <p class="band-line reveal">When the job is done, the roof is new, the solar is part of it, and one warranty covers both</p>
+      </div>
+    </section>
+
+    <section class="cost">
+      <div class="wrap">
+        <div class="cost-grid">
+          <div class="reveal">
+            <div class="kicker">Pricing</div>
+            <h2>What the price depends on</h2>
+            <p class="lede">We assess the roof and design the system first, then give you one written price before any work starts. Four things drive that price:</p>
+            <div class="cost-photo">
+              <img src={base + 'images/stock-gallery-luxury.jpg'} alt="Completed luxury custom home and roof at dusk in Eden" />
+            </div>
+          </div>
+          <div class="factors">
+            {factors.map((factor) => (
+              <div class="factor reveal">
+                <h3>{factor.title}</h3>
+                <p>{factor.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ServiceArea />
+
+    <Faq />
+    <EstimateForm />
+  </main>
+  <Footer />
+  <EmergencyBar />
+</Layout>

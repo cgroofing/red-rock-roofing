@@ -1,0 +1,82 @@
+---
+import Arrow from './Arrow.astro';
+import { residentialGroups, commercialGroups, footerCompany, footerResources, phoneDisplay, phoneHref } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" href={base}><img src={base + 'images/logo.png'} alt="Red Rock Roofing" /></a>
+        <p>Premium roofing for Utah&rsquo;s custom homes and commercial properties, installed with the best materials in the industry.</p>
+        <div class="fbadges">
+          <img src={base + 'images/badge-master-elite.png'} alt="GAF Master Elite certified" />
+          <img src={base + 'images/badge-google-white.webp'} alt="Google 5.0 star rating" />
+        </div>
+      </div>
+      <div class="flinks">
+        <div class="frow frow-main">
+          <div>
+            <a class="fbig" href={base + '#services'}>Residential <span class="farr"><Arrow /></span></a>
+            {residentialGroups.map((group) => (
+              <div class="fgroup">
+                <p class="fgroup-h">{group.heading}</p>
+                <ul>
+                  {group.links.map((link) => (
+                    <li><a href={link.href}>{link.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div>
+            <a class="fbig" href={base + '#commercial'}>Commercial <span class="farr"><Arrow /></span></a>
+            {commercialGroups.map((group) => (
+              <div class="fgroup">
+                <p class="fgroup-h">{group.heading}</p>
+                <ul>
+                  {group.links.map((link) => (
+                    <li><a href={link.href}>{link.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="frow frow-sub">
+          <div>
+            <h4>Company</h4>
+            <ul>
+              {footerCompany.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Resources</h4>
+            <ul>
+              {footerResources.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul class="fcontact">
+              <li>Lehi, Utah</li>
+              <li><a class="fphone" href={phoneHref}>{phoneDisplay}</a></li>
+            </ul>
+            <a class="btn btn-red festimate" href={base + '#estimate'}>Free Estimate <span class="arr"><Arrow /></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>&copy; <span id="year">{year}</span> Red Rock Roofing. All rights reserved.</span>
+      <span class="flegal"><a href="#">Privacy</a><a href="#">Accessibility</a></span>
+    </div>
+  </div>
+</footer>

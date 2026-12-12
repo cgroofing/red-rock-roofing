@@ -1,0 +1,213 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AnnouncementBar from '../../components/AnnouncementBar.astro';
+import Header from '../../components/Header.astro';
+import Arrow from '../../components/Arrow.astro';
+import Faq from '../../components/Faq.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import Footer from '../../components/Footer.astro';
+import EmergencyBar from '../../components/EmergencyBar.astro';
+import ServiceArea from '../../components/ServiceArea.astro';
+import '../../styles/service-commercial-repairs.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+const includedItems: string[] = [
+  'Leak tracing to the real source across seams, penetrations, and curbs',
+  'Seam and flashing repairs on single-ply, metal, and coated systems',
+  'Ponding water problems found and addressed honestly, not just patched over',
+  'Emergency tarping and leak response when water is getting in now',
+  'Repairs scheduled around your tenants and business hours',
+  'Photo documentation of what failed and what we did to fix it',
+  'A straight call on the roof\u2019s remaining life with every repair',
+  'The repair priced in writing before any work starts',
+];
+
+const repairSteps: { title: string; body: string }[] = [
+  { title: 'Report the leak', body: 'You call or send the form and tell us where the water is showing up and what sits under that part of the roof.' },
+  { title: 'Find the source', body: 'We get on the roof and trace the leak to what actually failed, checking what the water has done underneath, and photograph it as we go.' },
+  { title: 'Written price', body: 'You get the photos and one written price for the repair before any work starts. Nothing begins until you say go.' },
+  { title: 'Repair & photos', body: 'We make the repair around your schedule, then send you photos of the finished work, so you can see exactly what was done.' },
+];
+
+const factors: { title: string; body: string }[] = [
+  { title: 'What failed', body: 'A split seam or a failed curb flashing is a focused repair. Damage in several places, or a membrane at the end of its life, is a bigger one. The price follows the failure, not the size of the stain inside.' },
+  { title: 'The system being repaired', body: 'TPO, EPDM, metal, and coatings each repair differently, with different materials and methods. The price reflects the system on your building.' },
+  { title: 'Access and scheduling', body: 'Roof access, the height of the building, and working around your tenants and hours all shape the plan and the price. Emergency and off-hours work is settled before we start.' },
+  { title: 'Hidden moisture damage', body: 'A leak that has run for a while can soak insulation and damage decking under the membrane. Anything we find is photographed and priced in writing before extra work starts.' },
+];
+---
+
+<Layout
+  title="Commercial Roof Repairs in Utah | Red Rock Roofing"
+  description="Commercial roof repairs for Utah buildings across the Wasatch Front and Wasatch Back. We trace leaks to the real source, price the repair in writing before we start, and document the work with photos."
+>
+  <AnnouncementBar />
+  <Header />
+  <main>
+    <section class="hero svc-hero">
+      <div class="wrap">
+        <div class="svc-hero-grid">
+          <div class="svc-hero-main">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href={base}>Home</a>
+              <span aria-hidden="true">/</span>
+              <a href={base + '#commercial'}>Commercial</a>
+              <span aria-hidden="true">/</span>
+              <span class="here">Repairs</span>
+            </nav>
+            <h1>Commercial roof repairs for Utah buildings</h1>
+            <div class="cta-row">
+              <a class="btn btn-red" href="#estimate">Free Estimate <span class="arr"><Arrow /></span></a>
+            </div>
+          </div>
+          <p class="svc-hero-desc">We trace the leak to its real source, give you the price in writing before we start, and document the repair with photos, so your building stays open and you know exactly what was fixed.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="svc-hero-photo">
+      <img src={base + 'images/commercial-torch-work.jpg'} alt="Torch work sealing a seam on a commercial flat roof" style="object-position: 50% 82%" />
+    </div>
+
+    <div class="route-strip">
+      <div class="wrap">
+        <p>Dealing with a leak at home? Home repairs are scoped and priced differently.</p>
+        <a class="btn btn-clear" href={base + 'residential/repairs/'}>Residential Repairs <span class="arr"><Arrow /></span></a>
+      </div>
+    </div>
+
+    <section class="flush">
+      <div class="wrap">
+        <div class="flush-text reveal">
+          <div class="kicker">Know When to Stop</div>
+          <h2>We will tell you when a repair stops paying</h2>
+          <p>One repair on a sound roof is money well spent. The same leak patched twice, or a new leak every season, is the roof telling you something. Water that gets past the membrane soaks the insulation under it, and wet insulation spreads the damage wider than the stain you can see.</p>
+          <p>That is why we trace every leak to its source and check what the water has done underneath before we quote the fix. If the repair is worth the money, we repair it and show you the photos. If the roof is past repairing, we tell you that too, and whether a coating or a replacement is the honest call.</p>
+        </div>
+        <div class="flush-photo">
+          <img src={base + 'images/commercial-curb-repair.jpg'} alt="Roofer repairing membrane at a roof curb" />
+        </div>
+      </div>
+    </section>
+
+    <section class="incl">
+      <div class="wrap">
+        <div class="incl-grid">
+          <div class="reveal">
+            <h2>What is included in a commercial repair</h2>
+            <p class="incl-lede">The written price we give you covers the whole repair:</p>
+            <ul class="incl-list">
+              {includedItems.map((item) => (
+                <li><span class="tick">&#10003;</span> {item}</li>
+              ))}
+            </ul>
+          </div>
+          <figure class="pull reveal">
+            <img class="g-badge-w" src={base + 'images/badge-google-white.webp'} alt="Google rating 5.0 stars" />
+            <blockquote>&ldquo;We manage three buildings, and the same roof leaked twice after another company patched it. Red Rock traced it to a split seam at a curb, sent photos of what failed and what they fixed, and priced it in writing before they started. It has not leaked since, and our tenants never missed a day.&rdquo;</blockquote>
+            <figcaption>Paul Hendricks, Ogden</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="materials">
+      <div class="wrap">
+        <h2>Most commercial repairs are leaks or emergencies</h2>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/commercial-roof-work.jpg'} alt="Roofer at work on a commercial flat roof" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 5 C24 5 11 19.5 11 29 A13 13 0 0 0 37 29 C37 19.5 24 5 24 5 Z" />
+              <path d="M18 30 A6.5 6.5 0 0 0 24.5 36.5" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Leak repairs</h3>
+            <p>Water rarely comes in where the stain shows up. We trace it across the seams, penetrations, and curbs to the failure that let it in, repair that, and document it with photos.</p>
+          </div>
+          <a class="mat-explore" href="#estimate">Schedule Leak Repairs</a>
+        </div>
+        <div class="mat-wide reveal">
+          <img src={base + 'images/commercial-rooftop-worker.jpg'} alt="Roofer with torch equipment on a commercial flat roof during an emergency repair" style="object-position: 50% 100%" />
+          <span class="mat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e63e21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M26 4 L12 28 H22 L20 44 L36 18 H25 Z" />
+            </svg>
+          </span>
+          <div class="mat-wide-body">
+            <h3>Emergency repairs</h3>
+            <p>When water is getting in now, we tarp and seal the roof to stop it, then come back with a written price for the permanent repair. Your building stays protected in between.</p>
+          </div>
+          <a class="mat-explore" href="#estimate">Request Emergency Repairs</a>
+        </div>
+        <div class="mat-proof reveal">
+          <div class="mat-proof-badges">
+            <img src={base + 'images/badge-master-elite.png'} alt="GAF Master Elite factory-certified roofing contractor" />
+            <img src={base + 'images/badge-uniflex.png'} alt="Uniflex Premier Elite Contractor Network" />
+            <img src={base + 'images/badge-national-coatings.jpg'} alt="National Coatings approved applicator, roofing systems" />
+          </div>
+          <p>Red Rock holds the credentials behind the systems we install: GAF Master Elite, Uniflex Premier Elite, and National Coatings Approved Applicator. They are why we can offer manufacturer-backed warranty coverage on your building, including GAF&rsquo;s strongest factory-backed coverage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proc" id="process">
+      <div class="wrap">
+        <div class="kicker">Our Process</div>
+        <h2>You see what failed before we fix it</h2>
+        <p class="proc-sub">Here is how a commercial repair runs, from the first call to the photos of the finished work.</p>
+        <div class="proc-steps">
+          {repairSteps.map((step, i) => (
+            <div class="pstep reveal">
+              <div class="pn">{i + 1}</div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          ))}
+        </div>
+        <div class="surprise reveal">
+          <h3>If we find water damage under the membrane</h3>
+          <p>It happens on leaks that have been running a while. Wet insulation and damaged decking hide under the membrane where nobody can see them from above. We photograph what we find and give you the price to fix it in writing before any extra work starts, and if the roof is past repairing, we tell you that straight.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <p class="band-line reveal">We find the real source, fix it properly, and show you the photos</p>
+      </div>
+    </section>
+
+    <section class="cost">
+      <div class="wrap">
+        <div class="cost-grid">
+          <div class="reveal">
+            <div class="kicker">Pricing</div>
+            <h2>What the price depends on</h2>
+            <p class="lede">We find the source at the inspection and give you one written price before any work starts. Four things drive that price:</p>
+            <div class="cost-photo">
+              <img src={base + 'images/commercial-complex-aerial.jpg'} alt="Aerial view of commercial buildings and their flat roofs" />
+            </div>
+          </div>
+          <div class="factors">
+            {factors.map((factor) => (
+              <div class="factor reveal">
+                <h3>{factor.title}</h3>
+                <p>{factor.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ServiceArea />
+
+    <Faq />
+    <EstimateForm />
+  </main>
+  <Footer />
+  <EmergencyBar />
+</Layout>

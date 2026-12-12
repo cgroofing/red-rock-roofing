@@ -1,0 +1,218 @@
+.burger {
+  display: none;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.mobile-panel {
+  display: none;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+@media(max-width:1180px) {
+  .burger {
+    position: relative;
+    z-index: 3;
+    transition: background .35s ease,border-color .35s ease;
+  }
+
+  .burger span {
+    transition: transform .35s ease,opacity .3s ease,background-color .35s ease;
+  }
+
+  .burger.is-open {
+    background: rgba(20,22,25,.05);
+    border-color: rgba(20,22,25,.18);
+  }
+
+  .burger.is-open span {
+    background: var(--ink);
+  }
+
+  .burger.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .burger.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .burger.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .mobile-panel {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: #fff;
+    padding: 130px 24px 34px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity .35s ease,transform .35s ease,visibility 0s linear .35s;
+  }
+
+  .mobile-panel.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity .35s ease,transform .35s ease,visibility 0s;
+  }
+
+  .mp-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mp-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 15px 2px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.3;
+    color: var(--ink);
+    text-align: left;
+    text-decoration: none;
+  }
+
+  .mp-arr {
+    margin-left: auto;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    color: var(--red);
+    transition: transform .35s ease;
+  }
+
+  .mp-arr svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  .mp-toggle[aria-expanded="true"] .mp-arr {
+    transform: rotate(180deg);
+  }
+
+  .mp-sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .4s ease,opacity .35s ease;
+  }
+
+  .mp-item.sub-open .mp-sub {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .mp-sub-clip {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .mp-sub-card {
+    background: var(--wash);
+    border-radius: 16px;
+    padding: 8px;
+    margin: 2px 0 16px;
+  }
+
+  .mp-sub-card a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+
+  .mp-sub-card a:hover {
+    background: #fff;
+  }
+
+  .mp-group-h {
+    font-family: var(--font-head);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--red);
+    padding: 14px 14px 2px;
+  }
+
+  .mp-group-h:first-child {
+    padding-top: 6px;
+  }
+
+  .mp-contact {
+    width: 100%;
+    justify-content: center;
+    margin-top: 24px;
+    font-size: 21px;
+  }
+
+  .mp-phone {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 26px;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .mp-phone .mp-phone-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--red);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  .mp-phone .mp-phone-badge svg {
+    width: 19px;
+    height: 19px;
+    fill: #fff;
+  }
+}

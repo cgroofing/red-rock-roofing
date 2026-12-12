@@ -1,0 +1,100 @@
+---
+import Arrow from './Arrow.astro';
+import { serviceOptions, nextSteps, phoneDisplay, phoneHref } from '../data/site';
+---
+
+<section class="estimate" id="estimate">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <div class="kicker">Free Estimate</div>
+        <h2>Tell us about your roof</h2>
+        <p>Request a free estimate and Caleb will follow up personally. Prefer to talk first? Call <a href={phoneHref} style="color:var(--red);font-weight:600">{phoneDisplay}</a>.</p>
+        <ol class="next-steps">
+          {nextSteps.map((step, i) => (
+            <li>
+              <span class="nn">{i + 1}</span>
+              <span><b style="color:var(--ink)">{step.lead}</b> {step.rest}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="form-card reveal">
+        <form id="estimateForm" novalidate>
+          <h3>Request your free estimate</h3>
+          <p class="fp">We reply within one business day.</p>
+          <div class="frow">
+            <div class="field">
+              <label for="fName">Full name</label>
+              <input id="fName" name="name" type="text" autocomplete="name" placeholder="Your name" />
+              <span class="err">Please enter your name.</span>
+            </div>
+            <div class="field">
+              <label for="fPhone">Phone</label>
+              <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="(801) 555-0123" />
+              <span class="err">Please enter a phone number.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+            <span class="err">Please enter a valid email.</span>
+          </div>
+          <div class="field">
+            <label for="fAddr">Property address</label>
+            <input id="fAddr" name="address" type="text" autocomplete="street-address" placeholder="Street, City, UT" />
+          </div>
+          <div class="field">
+            <label for="fService">What do you need?</label>
+            <select id="fService" name="service">
+              <option value="">Select a service</option>
+              {serviceOptions.map((option) => <option>{option}</option>)}
+            </select>
+            <span class="err">Please choose a service.</span>
+          </div>
+          <div class="field">
+            <label for="fMsg">Project details</label>
+            <textarea id="fMsg" name="message" placeholder="Roof age, size, timing, anything you already know"></textarea>
+          </div>
+          <button class="btn btn-red" type="submit">Request My Free Estimate <span class="arr"><Arrow /></span></button>
+          <p class="form-fine">No spam and no obligation. Your details go to Red Rock Roofing only.</p>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="big">Request received.</div>
+          <p>Thanks for reaching out. Caleb will follow up shortly to schedule your inspection.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('estimateForm') as HTMLFormElement | null;
+
+  form?.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    let ok = true;
+
+    function check(id: string, test: (v: string) => boolean) {
+      const input = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
+      if (!input) return;
+      const field = input.closest('.field');
+      const valid = test(input.value.trim());
+      field?.classList.toggle('invalid', !valid);
+      if (!valid) ok = false;
+    }
+
+    check('fName', (v) => v.length > 1);
+    check('fPhone', (v) => v.replace(/\D/g, '').length >= 7);
+    check('fEmail', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+    check('fService', (v) => v.length > 0);
+    if (!ok) return;
+
+    form.style.display = 'none';
+    const success = document.getElementById('formSuccess');
+    if (success) {
+      success.style.display = 'block';
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+</script>

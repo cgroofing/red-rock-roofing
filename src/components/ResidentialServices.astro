@@ -1,0 +1,27 @@
+---
+import Arrow from './Arrow.astro';
+import { residentialRows } from '../data/site';
+---
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">Residential Roofing</div>
+        <h2>Replacement and maintenance for custom homes</h2>
+      </div>
+      <p>From custom home construction to long-term roof maintenance, we provide roofing solutions designed to protect, enhance, and preserve exceptional homes.</p>
+    </div>
+    <div class="svc-rows">
+      {residentialRows.map((row) => (
+        <a class="svc-row reveal" href={row.href ?? '#estimate'} aria-label={row.ariaLabel}>
+          <div class="sr-photo"><img src={row.src} alt={row.alt} /><span class="go"><Arrow /></span></div>
+          <div class="sr-body">
+            <div class="ttl"><span class="num">{row.num}</span><h3>{row.title}</h3></div>
+            <p>{row.body}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
